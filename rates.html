@@ -1,6 +1,245 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Rates - Rutalab Shipping API</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:24px;line-height:1.55;color:#1f2328}nav{padding:10px 0;border-bottom:1px solid #ddd;margin-bottom:18px}nav a{margin-right:14px}code{background:#f3f3f3;padding:1px 5px;border-radius:4px}pre{background:#f6f8fa;padding:12px;overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px 10px;text-align:left}footer{margin-top:40px;font-size:12px;color:#777;border-top:1px solid #ddd;padding-top:10px}</style></head><body>
-<nav><a href="index.html">Overview</a><a href="authentication.html">Authentication</a><a href="shipments.html">Shipments</a><a href="rates.html">Rates</a><a href="webhooks.html">Webhooks</a><a href="changelog.html">Changelog</a></nav>
-<h1>Rates</h1><h2>Quote rates</h2><p><code>POST /v2/rates</code> — Body: <code>origin</code>, <code>destination</code>, <code>parcels</code>. Returns available carriers, prices and delivery estimates.</p><h2>List carriers</h2><p><code>GET /v2/carriers</code> — Returns carriers enabled for your account.</p>
-<footer>Documentación ficticia creada para pruebas de QA de IonMind Sentinel. No corresponde a ningún servicio real.</footer>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rates &amp; carriers - Rutalab Shipping API</title>
+<meta name="description" content="Compare prices and delivery estimates across your carrier accounts before you buy a label.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+<header class="site-header">
+  <label for="nav-toggle" class="menu-btn" aria-label="Toggle navigation"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
+  <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+<defs><linearGradient id="rlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d55f0"/><stop offset="1" stop-color="#3b2aa3"/></linearGradient></defs>
+<rect width="32" height="32" rx="8" fill="url(#rlg)"/>
+<path d="M8 23 L8 11 Q8 8 11 8 L17 8 Q21 8 21 12 Q21 16 17 16 L12 16 L22 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="8" cy="23.5" r="2.4" fill="#f0743a"/><circle cx="23" cy="24.2" r="2.4" fill="#fff"/>
+</svg><span>Rutalab</span><span class="divider"></span><span class="product">Shipping API</span></a>
+  <span class="pill">v2</span>
+  <div class="header-links">
+    <a href="index.html">Guides</a>
+    <a href="shipments.html">API reference</a>
+    <a href="changelog.html">Changelog</a>
+    <a class="btn" href="authentication.html">Get API keys</a>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Documentation">
+<div class="group"><p class="group-title">Get started</p><ul>
+<li><a href="index.html">Overview</a>
+</li>
+<li><a href="authentication.html">Authentication</a>
+</li>
+<li><a href="index.html#environments">Environments</a>
+</li>
+<li><a href="index.html#pagination">Pagination</a>
+</li>
+<li><a href="index.html#errors">Errors</a>
+</li>
+<li><a href="index.html#idempotency">Idempotency</a>
+</li>
+<li><a href="index.html#rate-limits">Rate limits</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Shipping</p><ul>
+<li><a href="shipments.html">Shipments</a>
+</li>
+<li><a href="rates.html" class="active" aria-current="page">Rates &amp; carriers</a>
+<ul class="sub">
+<li><a href="#quote-rates"><span class="method post">POST</span>Quote rates</a></li>
+<li><a href="#list-shipment-rates"><span class="method get">GET</span>List rates for a shipment</a></li>
+<li><a href="#list-carriers"><span class="method get">GET</span>List carriers</a></li>
+</ul>
+</li>
+<li><a href="labels.html">Labels</a>
+</li>
+<li><a href="tracking.html">Tracking</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Addresses & packages</p><ul>
+<li><a href="addresses.html">Addresses</a>
+</li>
+<li><a href="parcels.html">Parcel templates</a>
+</li>
+<li><a href="customs.html">Customs declarations</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Operations</p><ul>
+<li><a href="pickups.html">Pickups</a>
+</li>
+<li><a href="returns.html">Returns</a>
+</li>
+<li><a href="manifests.html">Manifests</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Notifications</p><ul>
+<li><a href="webhooks.html">Webhooks</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Resources</p><ul>
+<li><a href="changelog.html">API changelog</a>
+</li>
+</ul></div>
+</nav>
+<main class="content">
+<div class="content-inner">
+<div class="breadcrumbs"><a href="index.html">API reference</a><span>/</span>Shipping</div>
+<h1>Rates &amp; carriers</h1>
+<p class="lede">Compare prices and delivery estimates across your carrier accounts before you buy a label.</p>
+<div class="base-url"><span class="label">Endpoints</span><a href="#quote-rates"><span class="method post">POST</span></a> <a href="#list-shipment-rates"><span class="method get">GET</span></a> <a href="#list-carriers"><span class="method get">GET</span></a><span class="pill">3 endpoints</span></div>
+<h3>Supported carriers</h3><p>Sandbox accounts come with all four simulated carriers enabled.</p><div class="table-wrap"><table><thead><tr><th>Carrier code</th><th>Name</th><th>Coverage</th><th>Label formats</th></tr></thead><tbody><tr><td><code>andes_express</code></td><td>Andes Express</td><td>Domestic, next day in metro areas</td><td>PDF, ZPL</td></tr><tr><td><code>condor_post</code></td><td>Cóndor Post</td><td>Domestic and international</td><td>PDF, ZPL</td></tr><tr><td><code>paloma_cargo</code></td><td>Paloma Cargo</td><td>Same-day urban courier</td><td>PDF</td></tr><tr><td><code>kestrel_freight</code></td><td>Kestrel Freight</td><td>Heavy parcels from 5 kg, pallets</td><td>PDF, ZPL</td></tr></tbody></table></div>
+
+<section class="endpoint" id="quote-rates">
+  <h2>Quote rates<a class="anchor" href="#quote-rates" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method post">POST</span> <code>/v2/rates</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Quotes rates without creating a shipment. Returns available carriers, prices and delivery estimates for your enabled carrier accounts. Rates are valid for 24 hours.</p><h4>Body parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>origin</code></td><td class="type">address</td><td><span class="req">required</span></td><td>Sender address (inline object or <code>adr_…</code> ID).</td></tr><tr><td class="name"><code>destination</code></td><td class="type">address</td><td><span class="req">required</span></td><td>Recipient address.</td></tr><tr><td class="name"><code>parcels</code></td><td class="type">array</td><td><span class="req">required</span></td><td>Parcels with dimensions and weight.</td></tr><tr><td class="name"><code>carriers</code></td><td class="type">array</td><td><span class="opt">optional</span></td><td>Only quote these carriers, e.g. <code>["andes_express"]</code>.</td></tr><tr><td class="name"><code>service_level</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td><code>standard</code> or <code>express</code>.</td></tr><tr><td class="name"><code>customs_declaration_id</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>For international quotes, to include duties and taxes when available.</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">422</span></td><td><code>validation_error</code></td><td>An address is incomplete or a parcel exceeds the carrier limits.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/rates \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span> \
+  <span class="tk-flag">-H</span> <span class="tk-str">"Content-Type: application/json"</span> \
+  <span class="tk-flag">-d</span> <span class="tk-str">'{
+  "origin": {
+    "postal_code": "8320000",
+    "country": "CL"
+  },
+  "destination": {
+    "postal_code": "2340000",
+    "country": "CL"
+  },
+  "parcels": [
+    {
+      "length": 30,
+      "width": 20,
+      "height": 12,
+      "distance_unit": "cm",
+      "weight": 1.4,
+      "mass_unit": "kg"
+    }
+  ]
+}'</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 200 OK</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"object"</span>: <span class="tk-str">"list"</span>,
+  <span class="tk-key">"data"</span>: [
+    {
+      <span class="tk-key">"id"</span>: <span class="tk-str">"rate_K2m81QxZ"</span>,
+      <span class="tk-key">"carrier"</span>: <span class="tk-str">"andes_express"</span>,
+      <span class="tk-key">"carrier_account_id"</span>: <span class="tk-str">"ca_andes_01"</span>,
+      <span class="tk-key">"service"</span>: <span class="tk-str">"andes_express_standard"</span>,
+      <span class="tk-key">"service_level"</span>: <span class="tk-str">"standard"</span>,
+      <span class="tk-key">"amount"</span>: <span class="tk-str">"4.90"</span>,
+      <span class="tk-key">"currency"</span>: <span class="tk-str">"USD"</span>,
+      <span class="tk-key">"estimated_days"</span>: <span class="tk-num">2</span>,
+      <span class="tk-key">"delivery_estimate"</span>: <span class="tk-str">"2026-12-03"</span>
+    },
+    {
+      <span class="tk-key">"id"</span>: <span class="tk-str">"rate_P0v3TnLw"</span>,
+      <span class="tk-key">"carrier"</span>: <span class="tk-str">"condor_post"</span>,
+      <span class="tk-key">"carrier_account_id"</span>: <span class="tk-str">"ca_condor_01"</span>,
+      <span class="tk-key">"service"</span>: <span class="tk-str">"condor_post_express"</span>,
+      <span class="tk-key">"service_level"</span>: <span class="tk-str">"express"</span>,
+      <span class="tk-key">"amount"</span>: <span class="tk-str">"8.40"</span>,
+      <span class="tk-key">"currency"</span>: <span class="tk-str">"USD"</span>,
+      <span class="tk-key">"estimated_days"</span>: <span class="tk-num">1</span>,
+      <span class="tk-key">"delivery_estimate"</span>: <span class="tk-str">"2026-12-02"</span>
+    }
+  ],
+  <span class="tk-key">"messages"</span>: [
+    {
+      <span class="tk-key">"carrier"</span>: <span class="tk-str">"kestrel_freight"</span>,
+      <span class="tk-key">"message"</span>: <span class="tk-str">"No service for parcels under 5 kg on this lane."</span>
+    }
+  ]
+}</code></pre></div></div>
+  </div>
+</section>
+
+<section class="endpoint" id="list-shipment-rates">
+  <h2>List rates for a shipment<span class="badge-new">New</span><a class="anchor" href="#list-shipment-rates" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method get">GET</span> <code>/v2/shipments/{shipment_id}/rates</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Re-quotes and returns the current rates of an existing shipment. Use it when the rates returned at creation have expired.</p><h4>Path parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>shipment_id</code></td><td class="type">string</td><td><span class="req">required</span></td><td>The shipment ID.</td></tr></tbody></table></div><h4>Query parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>service_level</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td><code>standard</code> or <code>express</code>.</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">404</span></td><td><code>resource_not_found</code></td><td>No shipment exists with that ID in this mode.</td></tr><tr><td><span class="status s4">409</span></td><td><code>invalid_state</code></td><td>The shipment was already purchased or cancelled.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/shipments/shp_7Hc2kQ9vX1/rates \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 200 OK</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"object"</span>: <span class="tk-str">"list"</span>,
+  <span class="tk-key">"shipment_id"</span>: <span class="tk-str">"shp_7Hc2kQ9vX1"</span>,
+  <span class="tk-key">"data"</span>: [
+    {
+      <span class="tk-key">"id"</span>: <span class="tk-str">"rate_K2m81QxZ"</span>,
+      <span class="tk-key">"carrier"</span>: <span class="tk-str">"andes_express"</span>,
+      <span class="tk-key">"carrier_account_id"</span>: <span class="tk-str">"ca_andes_01"</span>,
+      <span class="tk-key">"service"</span>: <span class="tk-str">"andes_express_standard"</span>,
+      <span class="tk-key">"service_level"</span>: <span class="tk-str">"standard"</span>,
+      <span class="tk-key">"amount"</span>: <span class="tk-str">"4.90"</span>,
+      <span class="tk-key">"currency"</span>: <span class="tk-str">"USD"</span>,
+      <span class="tk-key">"estimated_days"</span>: <span class="tk-num">2</span>,
+      <span class="tk-key">"delivery_estimate"</span>: <span class="tk-str">"2026-12-03"</span>
+    },
+    {
+      <span class="tk-key">"id"</span>: <span class="tk-str">"rate_P0v3TnLw"</span>,
+      <span class="tk-key">"carrier"</span>: <span class="tk-str">"condor_post"</span>,
+      <span class="tk-key">"carrier_account_id"</span>: <span class="tk-str">"ca_condor_01"</span>,
+      <span class="tk-key">"service"</span>: <span class="tk-str">"condor_post_express"</span>,
+      <span class="tk-key">"service_level"</span>: <span class="tk-str">"express"</span>,
+      <span class="tk-key">"amount"</span>: <span class="tk-str">"8.40"</span>,
+      <span class="tk-key">"currency"</span>: <span class="tk-str">"USD"</span>,
+      <span class="tk-key">"estimated_days"</span>: <span class="tk-num">1</span>,
+      <span class="tk-key">"delivery_estimate"</span>: <span class="tk-str">"2026-12-02"</span>
+    }
+  ]
+}</code></pre></div></div>
+  </div>
+</section>
+
+<section class="endpoint" id="list-carriers">
+  <h2>List carriers<a class="anchor" href="#list-carriers" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method get">GET</span> <code>/v2/carriers</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Returns carriers enabled for your account, with the carrier account ID you need for pickups and manifests and the services each one offers.</p><h4>Query parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>active</code></td><td class="type">boolean</td><td><span class="opt">optional</span></td><td>Only return active (<code>true</code>) or inactive (<code>false</code>) accounts.</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/carriers \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 200 OK</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"object"</span>: <span class="tk-str">"list"</span>,
+  <span class="tk-key">"data"</span>: [
+    {
+      <span class="tk-key">"id"</span>: <span class="tk-str">"ca_andes_01"</span>,
+      <span class="tk-key">"object"</span>: <span class="tk-str">"carrier_account"</span>,
+      <span class="tk-key">"carrier"</span>: <span class="tk-str">"andes_express"</span>,
+      <span class="tk-key">"name"</span>: <span class="tk-str">"Andes Express"</span>,
+      <span class="tk-key">"account_number"</span>: <span class="tk-str">"••••4821"</span>,
+      <span class="tk-key">"active"</span>: <span class="tk-lit">true</span>,
+      <span class="tk-key">"services"</span>: [
+        <span class="tk-str">"andes_express_standard"</span>,
+        <span class="tk-str">"andes_express_next_day"</span>
+      ]
+    },
+    {
+      <span class="tk-key">"id"</span>: <span class="tk-str">"ca_condor_01"</span>,
+      <span class="tk-key">"object"</span>: <span class="tk-str">"carrier_account"</span>,
+      <span class="tk-key">"carrier"</span>: <span class="tk-str">"condor_post"</span>,
+      <span class="tk-key">"name"</span>: <span class="tk-str">"Cóndor Post"</span>,
+      <span class="tk-key">"account_number"</span>: <span class="tk-str">"••••0937"</span>,
+      <span class="tk-key">"active"</span>: <span class="tk-lit">true</span>,
+      <span class="tk-key">"services"</span>: [
+        <span class="tk-str">"condor_post_standard"</span>,
+        <span class="tk-str">"condor_post_express"</span>
+      ]
+    }
+  ],
+  <span class="tk-key">"page"</span>: <span class="tk-num">1</span>,
+  <span class="tk-key">"per_page"</span>: <span class="tk-num">20</span>,
+  <span class="tk-key">"total"</span>: <span class="tk-num">2</span>,
+  <span class="tk-key">"has_more"</span>: <span class="tk-lit">false</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+</div>
+<nav class="pager" aria-label="Pagination"><a class="prev" href="shipments.html"><span class="dir">← Previous</span><span class="title">Shipments</span></a><a class="next" href="labels.html"><span class="dir">Next →</span><span class="title">Labels</span></a></nav>
+<footer class="site-footer">
+  <div>Documentación ficticia creada para pruebas de QA de IonMind Sentinel. No corresponde a ningún servicio real.</div>
+  <div class="foot-row"><span>Rutalab Shipping API · v2 · Base URL <code>https://api.rutalab.example/v2</code></span><span>Los nombres de carriers y empresas de esta documentación son inventados.</span></div>
+</footer>
+</main>
+</div>
+</body>
+</html>

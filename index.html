@@ -1,6 +1,199 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Rutalab Shipping API Reference</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:24px;line-height:1.55;color:#1f2328}nav{padding:10px 0;border-bottom:1px solid #ddd;margin-bottom:18px}nav a{margin-right:14px}code{background:#f3f3f3;padding:1px 5px;border-radius:4px}pre{background:#f6f8fa;padding:12px;overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px 10px;text-align:left}footer{margin-top:40px;font-size:12px;color:#777;border-top:1px solid #ddd;padding-top:10px}</style></head><body>
-<nav><a href="index.html">Overview</a><a href="authentication.html">Authentication</a><a href="shipments.html">Shipments</a><a href="rates.html">Rates</a><a href="webhooks.html">Webhooks</a><a href="changelog.html">Changelog</a></nav>
-<h1>Rutalab Shipping API</h1><p>REST API to create shipments, quote rates and track parcels. Base URL: <code>https://api.rutalab.example/v2</code>. All requests and responses use JSON.</p><ul><li><a href="authentication.html">Authentication</a></li><li><a href="shipments.html">Shipments</a></li><li><a href="rates.html">Rates</a></li><li><a href="webhooks.html">Webhooks</a></li><li><a href="changelog.html">API changelog</a></li></ul>
-<footer>Documentación ficticia creada para pruebas de QA de IonMind Sentinel. No corresponde a ningún servicio real.</footer>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutalab Shipping API Reference</title>
+<meta name="description" content="REST API to create shipments, quote rates and track parcels.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+<header class="site-header">
+  <label for="nav-toggle" class="menu-btn" aria-label="Toggle navigation"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
+  <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+<defs><linearGradient id="rlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d55f0"/><stop offset="1" stop-color="#3b2aa3"/></linearGradient></defs>
+<rect width="32" height="32" rx="8" fill="url(#rlg)"/>
+<path d="M8 23 L8 11 Q8 8 11 8 L17 8 Q21 8 21 12 Q21 16 17 16 L12 16 L22 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="8" cy="23.5" r="2.4" fill="#f0743a"/><circle cx="23" cy="24.2" r="2.4" fill="#fff"/>
+</svg><span>Rutalab</span><span class="divider"></span><span class="product">Shipping API</span></a>
+  <span class="pill">v2</span>
+  <div class="header-links">
+    <a href="index.html">Guides</a>
+    <a href="shipments.html">API reference</a>
+    <a href="changelog.html">Changelog</a>
+    <a class="btn" href="authentication.html">Get API keys</a>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Documentation">
+<div class="group"><p class="group-title">Get started</p><ul>
+<li><a href="index.html" class="active" aria-current="page">Overview</a>
+</li>
+<li><a href="authentication.html">Authentication</a>
+</li>
+<li><a href="index.html#environments">Environments</a>
+</li>
+<li><a href="index.html#pagination">Pagination</a>
+</li>
+<li><a href="index.html#errors">Errors</a>
+</li>
+<li><a href="index.html#idempotency">Idempotency</a>
+</li>
+<li><a href="index.html#rate-limits">Rate limits</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Shipping</p><ul>
+<li><a href="shipments.html">Shipments</a>
+</li>
+<li><a href="rates.html">Rates &amp; carriers</a>
+</li>
+<li><a href="labels.html">Labels</a>
+</li>
+<li><a href="tracking.html">Tracking</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Addresses & packages</p><ul>
+<li><a href="addresses.html">Addresses</a>
+</li>
+<li><a href="parcels.html">Parcel templates</a>
+</li>
+<li><a href="customs.html">Customs declarations</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Operations</p><ul>
+<li><a href="pickups.html">Pickups</a>
+</li>
+<li><a href="returns.html">Returns</a>
+</li>
+<li><a href="manifests.html">Manifests</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Notifications</p><ul>
+<li><a href="webhooks.html">Webhooks</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Resources</p><ul>
+<li><a href="changelog.html">API changelog</a>
+</li>
+</ul></div>
+</nav>
+<main class="content">
+<div class="content-inner">
+
+<h1>Rutalab Shipping API</h1><p class="lede">REST API to create shipments, quote rates and track parcels. Base URL: <code>https://api.rutalab.example/v2</code>. All requests and responses use JSON.</p>
+<div class="base-url"><span class="label">Base URL</span><code>https://api.rutalab.example/v2</code><span class="pill">JSON</span><span class="pill">HTTPS only</span></div>
+<div class="prose">
+<p>The Rutalab Shipping API is organized around REST: predictable resource URLs, standard HTTP verbs and status codes.
+All requests and responses use JSON, and every request is authenticated with an API key.</p>
+<div class="callout"><p><strong>New here?</strong> Create a sandbox key in the console and follow the quickstart below. Sandbox requests never reach a real carrier.</p></div>
+
+<h2 id="quickstart">Quickstart</h2>
+<ol class="steps">
+<li><strong>Get a test key.</strong> Keys starting with <code>rl_test_</code> work against the sandbox. See <a href="authentication.html">Authentication</a>.</li>
+<li><strong>Create a shipment.</strong> <a href="shipments.html#create-shipment"><code>POST /v2/shipments</code></a> returns the shipment and its rates.</li>
+<li><strong>Buy a rate.</strong> <a href="shipments.html#buy-shipment"><code>POST /v2/shipments/{shipment_id}/buy</code></a> generates the label and tracking number.</li>
+<li><strong>Listen for updates.</strong> Register a <a href="webhooks.html">webhook</a> to receive <code>shipment.delivered</code> and <code>shipment.exception</code>.</li>
+</ol>
+<div class="code"><div class="code-head"><span>Create your first shipment</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/shipments \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span> \
+  <span class="tk-flag">-H</span> <span class="tk-str">"Content-Type: application/json"</span> \
+  <span class="tk-flag">-d</span> <span class="tk-str">'{
+  "origin": "adr_3LwQ8sNe",
+  "destination": {
+    "name": "Ana Rivas",
+    "street1": "Av. Las Palmeras 455",
+    "city": "Valparaíso",
+    "postal_code": "2340000",
+    "country": "CL"
+  },
+  "parcels": [
+    {
+      "template": "tpl_Box30x20",
+      "weight": 1.4,
+      "mass_unit": "kg"
+    }
+  ]
+}'</span></code></pre></div>
+
+<h2 id="authentication">Authentication</h2>
+<p>Send your API key in the <code>X-Api-Key</code> header on every request. Requests without a valid key return <code>401 Unauthorized</code>.
+Details on key types and scopes are in <a href="authentication.html">Authentication</a>.</p>
+
+<h2 id="environments">Environments</h2>
+<p>There is a single base URL. The key you use selects the environment.</p>
+<div class="table-wrap"><table><thead><tr><th></th><th>Sandbox</th><th>Live</th></tr></thead><tbody><tr><td><strong>Key prefix</strong></td><td><code>rl_test_</code></td><td><code>rl_live_</code></td></tr><tr><td><strong>Carriers</strong></td><td>Simulated, instant responses</td><td>Real carrier networks</td></tr><tr><td><strong>Labels</strong></td><td>Watermarked <em>SAMPLE</em>, not valid for shipping</td><td>Valid and charged</td></tr><tr><td><strong>Tracking</strong></td><td>Scripted events, see below</td><td>Real carrier scans</td></tr><tr><td><strong>Rate limit</strong></td><td>25 requests / second</td><td>100 requests / second</td></tr></tbody></table></div>
+<p>In the sandbox, tracking numbers ending in <code>0000</code> progress to <code>delivered</code> in a few minutes, and numbers ending in <code>9999</code> end in <code>exception</code>, so you can test both paths.</p>
+
+<h2 id="requests">Requests and conventions</h2>
+<ul>
+<li>Send bodies as JSON with <code>Content-Type: application/json</code>, encoded in UTF-8.</li>
+<li>Timestamps are ISO 8601 in UTC, e.g. <code>2026-12-01T14:03:22Z</code>. Dates use <code>YYYY-MM-DD</code>.</li>
+<li>Money amounts are decimal strings (<code>"4.90"</code>) with an ISO 4217 <code>currency</code>.</li>
+<li>Object IDs have a type prefix: <code>shp_</code> shipment, <code>rate_</code> rate, <code>lbl_</code> label, <code>adr_</code> address, <code>wh_</code> webhook.</li>
+</ul>
+
+<h2 id="pagination">Pagination</h2>
+<p>List endpoints accept <code>page</code> (starting at 1) and <code>per_page</code> (default 20, max 100) and return a list envelope.
+Keep requesting the next page while <code>has_more</code> is <code>true</code>.</p>
+<div class="code"><div class="code-head"><span>List envelope</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"object"</span>: <span class="tk-str">"list"</span>,
+  <span class="tk-key">"data"</span>: [
+    <span class="tk-str">"…"</span>
+  ],
+  <span class="tk-key">"page"</span>: <span class="tk-num">2</span>,
+  <span class="tk-key">"per_page"</span>: <span class="tk-num">50</span>,
+  <span class="tk-key">"total"</span>: <span class="tk-num">134</span>,
+  <span class="tk-key">"has_more"</span>: <span class="tk-lit">true</span>
+}</code></pre></div>
+
+<h2 id="errors">Errors</h2>
+<p>Rutalab uses conventional HTTP status codes: <code>2xx</code> success, <code>4xx</code> a problem with the request, <code>5xx</code> a problem on our side.
+Error bodies always have the same shape. Include <code>request_id</code> when you contact support.</p>
+<div class="code"><div class="code-head"><span>Error response · 422 Unprocessable Entity</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"error"</span>: {
+    <span class="tk-key">"type"</span>: <span class="tk-str">"invalid_request_error"</span>,
+    <span class="tk-key">"code"</span>: <span class="tk-str">"validation_error"</span>,
+    <span class="tk-key">"message"</span>: <span class="tk-str">"destination.postal_code is required"</span>,
+    <span class="tk-key">"param"</span>: <span class="tk-str">"destination.postal_code"</span>,
+    <span class="tk-key">"request_id"</span>: <span class="tk-str">"req_4Gk2pX7Lw9"</span>
+  }
+}</code></pre></div>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Meaning</th><th>What to do</th></tr></thead><tbody><tr><td><span class="status s2">200</span></td><td>OK</td><td>The request succeeded.</td></tr><tr><td><span class="status s2">201</span></td><td>Created</td><td>A new object was created.</td></tr><tr><td><span class="status s2">202</span></td><td>Accepted</td><td>The work continues asynchronously (voids, manifests).</td></tr><tr><td><span class="status s4">400</span></td><td>Bad Request</td><td>Malformed JSON or wrong content type.</td></tr><tr><td><span class="status s4">401</span></td><td>Unauthorized</td><td>Missing or invalid <code>X-Api-Key</code>.</td></tr><tr><td><span class="status s4">403</span></td><td>Forbidden</td><td>The key's scope does not allow this endpoint.</td></tr><tr><td><span class="status s4">404</span></td><td>Not Found</td><td>The object or route does not exist in this mode.</td></tr><tr><td><span class="status s4">409</span></td><td>Conflict</td><td>The object is in a state that does not allow the action, or an idempotency key was reused.</td></tr><tr><td><span class="status s4">422</span></td><td>Unprocessable Entity</td><td>Validation failed. Check <code>param</code>.</td></tr><tr><td><span class="status s4">429</span></td><td>Too Many Requests</td><td>Rate limit exceeded. Wait for <code>Retry-After</code> seconds.</td></tr><tr><td><span class="status s5">500</span></td><td>Internal Server Error</td><td>Something failed on our side. Retry with backoff.</td></tr><tr><td><span class="status s5">502</span></td><td>Bad Gateway</td><td>A carrier did not answer. Retry with the same idempotency key.</td></tr><tr><td><span class="status s5">503</span></td><td>Service Unavailable</td><td>Temporary maintenance. Retry later.</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Error type</th><th>Description</th></tr></thead><tbody><tr><td><code>invalid_request_error</code></td><td>The request is malformed or fails validation.</td></tr><tr><td><code>authentication_error</code></td><td>The API key is missing, invalid or lacks scope.</td></tr><tr><td><code>state_error</code></td><td>The object cannot do this in its current status.</td></tr><tr><td><code>carrier_error</code></td><td>The carrier rejected the operation. <code>message</code> contains its reason.</td></tr><tr><td><code>rate_limit_error</code></td><td>Too many requests.</td></tr><tr><td><code>api_error</code></td><td>Unexpected error on Rutalab's side.</td></tr></tbody></table></div>
+
+<h2 id="idempotency">Idempotency</h2>
+<p>Every <code>POST</code> accepts an <code>Idempotency-Key</code> header (any unique string up to 255 characters, a UUID is ideal).
+If a request times out, retry it with the same key: Rutalab returns the original result instead of buying a second label.
+Keys are kept for 24 hours. Reusing a key with a different body returns <code>409</code> <code>idempotency_conflict</code>.</p>
+<div class="code"><div class="code-head"><span>Safe retry</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/shipments/shp_7Hc2kQ9vX1/buy \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span> \
+  <span class="tk-flag">-H</span> <span class="tk-str">"Idempotency-Key: 9b2f6c1e-0d4a-4c55-a1f7-3e0c2b8d71aa"</span> \
+  <span class="tk-flag">-H</span> <span class="tk-str">"Content-Type: application/json"</span> \
+  <span class="tk-flag">-d</span> <span class="tk-str">'{
+  "rate_id": "rate_K2m81QxZ"
+}'</span></code></pre></div>
+
+<h2 id="rate-limits">Rate limits</h2>
+<p>Limits are applied per API key: 100 requests per second in live and 25 in the sandbox, with short bursts allowed.
+Every response includes the current state of your quota.</p>
+<div class="table-wrap"><table><thead><tr><th>Header</th><th>Description</th></tr></thead><tbody><tr><td><code>X-RateLimit-Limit</code></td><td>Requests allowed per second.</td></tr><tr><td><code>X-RateLimit-Remaining</code></td><td>Requests left in the current window.</td></tr><tr><td><code>X-RateLimit-Reset</code></td><td>Unix timestamp when the window resets.</td></tr><tr><td><code>Retry-After</code></td><td>Only on <code>429</code>: seconds to wait before retrying.</td></tr></tbody></table></div>
+
+<h2 id="versioning">Versioning</h2>
+<p>The major version is part of the URL (<code>/v2</code>). Additive changes, like new endpoints, optional parameters or event types, ship without a new version.
+Breaking changes are announced in the <a href="changelog.html">API changelog</a> before they take effect.</p>
+</div>
+
+<h2 id="resources">API resources</h2>
+<div class="cards"><a class="card" href="shipments.html"><div class="card-title">Shipments</div><p>Create shipments, buy labels and follow them to delivery.</p><div class="count">7 endpoints</div></a><a class="card" href="rates.html"><div class="card-title">Rates & carriers</div><p>Compare prices and delivery estimates across carriers.</p><div class="count">3 endpoints</div></a><a class="card" href="labels.html"><div class="card-title">Labels</div><p>Download PDF or ZPL labels and void unused ones.</p><div class="count">2 endpoints</div></a><a class="card" href="tracking.html"><div class="card-title">Tracking</div><p>Normalized tracking by tracking number.</p><div class="count">2 endpoints</div></a><a class="card" href="addresses.html"><div class="card-title">Addresses</div><p>Validate addresses and keep an address book.</p><div class="count">3 endpoints</div></a><a class="card" href="parcels.html"><div class="card-title">Parcel templates</div><p>Reuse the boxes and envelopes you ship every day.</p><div class="count">3 endpoints</div></a><a class="card" href="customs.html"><div class="card-title">Customs declarations</div><p>Customs data for international shipments.</p><div class="count">2 endpoints</div></a><a class="card" href="pickups.html"><div class="card-title">Pickups</div><p>Schedule carrier pickups at your warehouse.</p><div class="count">3 endpoints</div></a><a class="card" href="returns.html"><div class="card-title">Returns</div><p>Prepaid return labels for your customers.</p><div class="count">2 endpoints</div></a><a class="card" href="manifests.html"><div class="card-title">Manifests</div><p>End-of-day manifests per carrier account.</p><div class="count">2 endpoints</div></a><a class="card" href="webhooks.html"><div class="card-title">Webhooks</div><p>Real-time events for shipments, labels and pickups.</p><div class="count">6 endpoints</div></a><a class="card" href="changelog.html"><div class="card-title">API changelog</div><p>Every change to the API, newest first.</p></a></div>
+
+</div>
+<nav class="pager" aria-label="Pagination"><span></span><a class="next" href="authentication.html"><span class="dir">Next →</span><span class="title">Authentication</span></a></nav>
+<footer class="site-footer">
+  <div>Documentación ficticia creada para pruebas de QA de IonMind Sentinel. No corresponde a ningún servicio real.</div>
+  <div class="foot-row"><span>Rutalab Shipping API · v2 · Base URL <code>https://api.rutalab.example/v2</code></span><span>Los nombres de carriers y empresas de esta documentación son inventados.</span></div>
+</footer>
+</main>
+</div>
+</body>
+</html>

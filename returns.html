@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Returns - Rutalab Shipping API</title>
+<meta name="description" content="Generate prepaid return labels your customers can print, and follow them back to your warehouse.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+<header class="site-header">
+  <label for="nav-toggle" class="menu-btn" aria-label="Toggle navigation"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
+  <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+<defs><linearGradient id="rlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d55f0"/><stop offset="1" stop-color="#3b2aa3"/></linearGradient></defs>
+<rect width="32" height="32" rx="8" fill="url(#rlg)"/>
+<path d="M8 23 L8 11 Q8 8 11 8 L17 8 Q21 8 21 12 Q21 16 17 16 L12 16 L22 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="8" cy="23.5" r="2.4" fill="#f0743a"/><circle cx="23" cy="24.2" r="2.4" fill="#fff"/>
+</svg><span>Rutalab</span><span class="divider"></span><span class="product">Shipping API</span></a>
+  <span class="pill">v2</span>
+  <div class="header-links">
+    <a href="index.html">Guides</a>
+    <a href="shipments.html">API reference</a>
+    <a href="changelog.html">Changelog</a>
+    <a class="btn" href="authentication.html">Get API keys</a>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Documentation">
+<div class="group"><p class="group-title">Get started</p><ul>
+<li><a href="index.html">Overview</a>
+</li>
+<li><a href="authentication.html">Authentication</a>
+</li>
+<li><a href="index.html#environments">Environments</a>
+</li>
+<li><a href="index.html#pagination">Pagination</a>
+</li>
+<li><a href="index.html#errors">Errors</a>
+</li>
+<li><a href="index.html#idempotency">Idempotency</a>
+</li>
+<li><a href="index.html#rate-limits">Rate limits</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Shipping</p><ul>
+<li><a href="shipments.html">Shipments</a>
+</li>
+<li><a href="rates.html">Rates &amp; carriers</a>
+</li>
+<li><a href="labels.html">Labels</a>
+</li>
+<li><a href="tracking.html">Tracking</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Addresses & packages</p><ul>
+<li><a href="addresses.html">Addresses</a>
+</li>
+<li><a href="parcels.html">Parcel templates</a>
+</li>
+<li><a href="customs.html">Customs declarations</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Operations</p><ul>
+<li><a href="pickups.html">Pickups</a>
+</li>
+<li><a href="returns.html" class="active" aria-current="page">Returns</a>
+<ul class="sub">
+<li><a href="#create-return"><span class="method post">POST</span>Create a return</a></li>
+<li><a href="#retrieve-return"><span class="method get">GET</span>Retrieve a return</a></li>
+</ul>
+</li>
+<li><a href="manifests.html">Manifests</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Notifications</p><ul>
+<li><a href="webhooks.html">Webhooks</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Resources</p><ul>
+<li><a href="changelog.html">API changelog</a>
+</li>
+</ul></div>
+</nav>
+<main class="content">
+<div class="content-inner">
+<div class="breadcrumbs"><a href="index.html">API reference</a><span>/</span>Operations</div>
+<h1>Returns</h1>
+<p class="lede">Generate prepaid return labels your customers can print, and follow them back to your warehouse.</p>
+<div class="base-url"><span class="label">Endpoints</span><a href="#create-return"><span class="method post">POST</span></a> <a href="#retrieve-return"><span class="method get">GET</span></a><span class="pill">2 endpoints</span></div>
+
+
+<section class="endpoint" id="create-return">
+  <h2>Create a return<span class="badge-new">New</span><a class="anchor" href="#create-return" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method post">POST</span> <code>/v2/returns</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Creates a return label for a delivered shipment, swapping origin and destination. With <code>pay_on_use=true</code> you are only charged if the customer actually uses the label.</p><h4>Body parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>shipment_id</code></td><td class="type">string</td><td><span class="req">required</span></td><td>The original outbound shipment.</td></tr><tr><td class="name"><code>reason</code></td><td class="type">string</td><td><span class="req">required</span></td><td><code>wrong_size</code>, <code>damaged</code>, <code>not_as_described</code>, <code>unwanted</code> or <code>other</code>.</td></tr><tr><td class="name"><code>return_address</code></td><td class="type">address</td><td><span class="opt">optional</span></td><td>Where the parcel goes back to. Defaults to the original origin.</td></tr><tr><td class="name"><code>pay_on_use</code></td><td class="type">boolean</td><td><span class="opt">optional</span></td><td>Charge only when the label is scanned. Default <code>true</code>.</td></tr><tr><td class="name"><code>notes</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>Internal notes, not shown to the carrier.</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">404</span></td><td><code>resource_not_found</code></td><td>No shipment exists with that ID in this mode.</td></tr><tr><td><span class="status s4">409</span></td><td><code>invalid_state</code></td><td>The shipment has not been delivered yet.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/returns \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span> \
+  <span class="tk-flag">-H</span> <span class="tk-str">"Content-Type: application/json"</span> \
+  <span class="tk-flag">-d</span> <span class="tk-str">'{
+  "shipment_id": "shp_7Hc2kQ9vX1",
+  "reason": "wrong_size",
+  "pay_on_use": true
+}'</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 201 Created</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"id"</span>: <span class="tk-str">"ret_W5x9Ka2P"</span>,
+  <span class="tk-key">"object"</span>: <span class="tk-str">"return"</span>,
+  <span class="tk-key">"status"</span>: <span class="tk-str">"label_created"</span>,
+  <span class="tk-key">"shipment_id"</span>: <span class="tk-str">"shp_7Hc2kQ9vX1"</span>,
+  <span class="tk-key">"reason"</span>: <span class="tk-str">"wrong_size"</span>,
+  <span class="tk-key">"carrier"</span>: <span class="tk-str">"andes_express"</span>,
+  <span class="tk-key">"tracking_number"</span>: <span class="tk-str">"AX4410009981"</span>,
+  <span class="tk-key">"label_url"</span>: <span class="tk-str">"https://files.rutalab.example/labels/lbl_R3tn8Ya1.pdf"</span>,
+  <span class="tk-key">"label_expires_at"</span>: <span class="tk-str">"2026-12-31T23:59:59Z"</span>,
+  <span class="tk-key">"pay_on_use"</span>: <span class="tk-lit">true</span>,
+  <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-12-05T11:20:00Z"</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+<section class="endpoint" id="retrieve-return">
+  <h2>Retrieve a return<span class="badge-new">New</span><a class="anchor" href="#retrieve-return" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method get">GET</span> <code>/v2/returns/{return_id}</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Retrieves a return. Status moves from <code>label_created</code> to <code>in_transit</code> and <code>received</code>, or to <code>expired</code> if unused.</p><h4>Path parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>return_id</code></td><td class="type">string</td><td><span class="req">required</span></td><td>The return ID (<code>ret_…</code>).</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">404</span></td><td><code>resource_not_found</code></td><td>No return exists with that ID in this mode.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/returns/ret_W5x9Ka2P \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 200 OK</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"id"</span>: <span class="tk-str">"ret_W5x9Ka2P"</span>,
+  <span class="tk-key">"object"</span>: <span class="tk-str">"return"</span>,
+  <span class="tk-key">"status"</span>: <span class="tk-str">"label_created"</span>,
+  <span class="tk-key">"shipment_id"</span>: <span class="tk-str">"shp_7Hc2kQ9vX1"</span>,
+  <span class="tk-key">"reason"</span>: <span class="tk-str">"wrong_size"</span>,
+  <span class="tk-key">"carrier"</span>: <span class="tk-str">"andes_express"</span>,
+  <span class="tk-key">"tracking_number"</span>: <span class="tk-str">"AX4410009981"</span>,
+  <span class="tk-key">"label_url"</span>: <span class="tk-str">"https://files.rutalab.example/labels/lbl_R3tn8Ya1.pdf"</span>,
+  <span class="tk-key">"label_expires_at"</span>: <span class="tk-str">"2026-12-31T23:59:59Z"</span>,
+  <span class="tk-key">"pay_on_use"</span>: <span class="tk-lit">true</span>,
+  <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-12-05T11:20:00Z"</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+</div>
+<nav class="pager" aria-label="Pagination"><a class="prev" href="pickups.html"><span class="dir">← Previous</span><span class="title">Pickups</span></a><a class="next" href="manifests.html"><span class="dir">Next →</span><span class="title">Manifests</span></a></nav>
+<footer class="site-footer">
+  <div>Documentación ficticia creada para pruebas de QA de IonMind Sentinel. No corresponde a ningún servicio real.</div>
+  <div class="foot-row"><span>Rutalab Shipping API · v2 · Base URL <code>https://api.rutalab.example/v2</code></span><span>Los nombres de carriers y empresas de esta documentación son inventados.</span></div>
+</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Labels - Rutalab Shipping API</title>
+<meta name="description" content="A label is created when you buy a rate. Download it as PDF or ZPL, check its status, or void it to get a refund.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+<header class="site-header">
+  <label for="nav-toggle" class="menu-btn" aria-label="Toggle navigation"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
+  <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+<defs><linearGradient id="rlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d55f0"/><stop offset="1" stop-color="#3b2aa3"/></linearGradient></defs>
+<rect width="32" height="32" rx="8" fill="url(#rlg)"/>
+<path d="M8 23 L8 11 Q8 8 11 8 L17 8 Q21 8 21 12 Q21 16 17 16 L12 16 L22 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="8" cy="23.5" r="2.4" fill="#f0743a"/><circle cx="23" cy="24.2" r="2.4" fill="#fff"/>
+</svg><span>Rutalab</span><span class="divider"></span><span class="product">Shipping API</span></a>
+  <span class="pill">v2</span>
+  <div class="header-links">
+    <a href="index.html">Guides</a>
+    <a href="shipments.html">API reference</a>
+    <a href="changelog.html">Changelog</a>
+    <a class="btn" href="authentication.html">Get API keys</a>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Documentation">
+<div class="group"><p class="group-title">Get started</p><ul>
+<li><a href="index.html">Overview</a>
+</li>
+<li><a href="authentication.html">Authentication</a>
+</li>
+<li><a href="index.html#environments">Environments</a>
+</li>
+<li><a href="index.html#pagination">Pagination</a>
+</li>
+<li><a href="index.html#errors">Errors</a>
+</li>
+<li><a href="index.html#idempotency">Idempotency</a>
+</li>
+<li><a href="index.html#rate-limits">Rate limits</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Shipping</p><ul>
+<li><a href="shipments.html">Shipments</a>
+</li>
+<li><a href="rates.html">Rates &amp; carriers</a>
+</li>
+<li><a href="labels.html" class="active" aria-current="page">Labels</a>
+<ul class="sub">
+<li><a href="#retrieve-label"><span class="method get">GET</span>Retrieve a label</a></li>
+<li><a href="#void-label"><span class="method post">POST</span>Void a label</a></li>
+</ul>
+</li>
+<li><a href="tracking.html">Tracking</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Addresses & packages</p><ul>
+<li><a href="addresses.html">Addresses</a>
+</li>
+<li><a href="parcels.html">Parcel templates</a>
+</li>
+<li><a href="customs.html">Customs declarations</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Operations</p><ul>
+<li><a href="pickups.html">Pickups</a>
+</li>
+<li><a href="returns.html">Returns</a>
+</li>
+<li><a href="manifests.html">Manifests</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Notifications</p><ul>
+<li><a href="webhooks.html">Webhooks</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Resources</p><ul>
+<li><a href="changelog.html">API changelog</a>
+</li>
+</ul></div>
+</nav>
+<main class="content">
+<div class="content-inner">
+<div class="breadcrumbs"><a href="index.html">API reference</a><span>/</span>Shipping</div>
+<h1>Labels</h1>
+<p class="lede">A label is created when you buy a rate. Download it as PDF or ZPL, check its status, or void it to get a refund.</p>
+<div class="base-url"><span class="label">Endpoints</span><a href="#retrieve-label"><span class="method get">GET</span></a> <a href="#void-label"><span class="method post">POST</span></a><span class="pill">2 endpoints</span></div>
+<h3>Formats</h3><div class="table-wrap"><table><thead><tr><th>Format</th><th>Content-Type</th><th>Sizes</th><th>Notes</th></tr></thead><tbody><tr><td><code>pdf</code></td><td><code>application/pdf</code></td><td>4x6 in, A6</td><td>Printable on any desktop or label printer.</td></tr><tr><td><code>zpl</code></td><td><code>application/x-zpl</code></td><td>4x6 in, 203 dpi</td><td>Raw commands for thermal printers.</td></tr></tbody></table></div><p>To download the file of a shipment's label, use <a href="shipments.html#get-shipment-label"><code>GET /v2/shipments/{shipment_id}/label</code></a>.</p>
+
+<section class="endpoint" id="retrieve-label">
+  <h2>Retrieve a label<span class="badge-new">New</span><a class="anchor" href="#retrieve-label" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method get">GET</span> <code>/v2/labels/{label_id}</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Retrieves label metadata: status, format, tracking number and a temporary <code>file_url</code> valid for 24 hours.</p><h4>Path parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>label_id</code></td><td class="type">string</td><td><span class="req">required</span></td><td>The label ID (<code>lbl_…</code>).</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">404</span></td><td><code>resource_not_found</code></td><td>No label exists with that ID in this mode.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/labels/lbl_9QeR2wV0 \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 200 OK</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"id"</span>: <span class="tk-str">"lbl_9QeR2wV0"</span>,
+  <span class="tk-key">"object"</span>: <span class="tk-str">"label"</span>,
+  <span class="tk-key">"shipment_id"</span>: <span class="tk-str">"shp_7Hc2kQ9vX1"</span>,
+  <span class="tk-key">"status"</span>: <span class="tk-str">"active"</span>,
+  <span class="tk-key">"carrier"</span>: <span class="tk-str">"andes_express"</span>,
+  <span class="tk-key">"tracking_number"</span>: <span class="tk-str">"AX4410002233"</span>,
+  <span class="tk-key">"format"</span>: <span class="tk-str">"pdf"</span>,
+  <span class="tk-key">"size"</span>: <span class="tk-str">"4x6"</span>,
+  <span class="tk-key">"file_url"</span>: <span class="tk-str">"https://files.rutalab.example/labels/lbl_9QeR2wV0.pdf"</span>,
+  <span class="tk-key">"amount"</span>: <span class="tk-str">"4.90"</span>,
+  <span class="tk-key">"currency"</span>: <span class="tk-str">"USD"</span>,
+  <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-12-01T15:02:00Z"</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+<section class="endpoint" id="void-label">
+  <h2>Void a label<span class="badge-new">New</span><a class="anchor" href="#void-label" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method post">POST</span> <code>/v2/labels/{label_id}/void</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Voids an unused label and requests a refund from the carrier. Refunds are processed asynchronously; the label moves to <code>void_pending</code> and then to <code>voided</code> or <code>void_rejected</code>. A <code>label.voided</code> event is sent when the carrier confirms.</p><h4>Path parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>label_id</code></td><td class="type">string</td><td><span class="req">required</span></td><td>The label ID.</td></tr></tbody></table></div><h4>Body parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>reason</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td><code>wrong_address</code>, <code>duplicate</code>, <code>order_cancelled</code> or <code>other</code>.</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">404</span></td><td><code>resource_not_found</code></td><td>No label exists with that ID in this mode.</td></tr><tr><td><span class="status s4">409</span></td><td><code>label_already_used</code></td><td>The carrier already scanned the parcel.</td></tr><tr><td><span class="status s4">409</span></td><td><code>void_window_closed</code></td><td>The label is older than 28 days.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/labels/lbl_9QeR2wV0/void \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span> \
+  <span class="tk-flag">-H</span> <span class="tk-str">"Content-Type: application/json"</span> \
+  <span class="tk-flag">-d</span> <span class="tk-str">'{
+  "reason": "order_cancelled"
+}'</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 202 Accepted</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"id"</span>: <span class="tk-str">"lbl_9QeR2wV0"</span>,
+  <span class="tk-key">"object"</span>: <span class="tk-str">"label"</span>,
+  <span class="tk-key">"shipment_id"</span>: <span class="tk-str">"shp_7Hc2kQ9vX1"</span>,
+  <span class="tk-key">"status"</span>: <span class="tk-str">"void_pending"</span>,
+  <span class="tk-key">"carrier"</span>: <span class="tk-str">"andes_express"</span>,
+  <span class="tk-key">"tracking_number"</span>: <span class="tk-str">"AX4410002233"</span>,
+  <span class="tk-key">"format"</span>: <span class="tk-str">"pdf"</span>,
+  <span class="tk-key">"size"</span>: <span class="tk-str">"4x6"</span>,
+  <span class="tk-key">"file_url"</span>: <span class="tk-str">"https://files.rutalab.example/labels/lbl_9QeR2wV0.pdf"</span>,
+  <span class="tk-key">"amount"</span>: <span class="tk-str">"4.90"</span>,
+  <span class="tk-key">"currency"</span>: <span class="tk-str">"USD"</span>,
+  <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-12-01T15:02:00Z"</span>,
+  <span class="tk-key">"void_requested_at"</span>: <span class="tk-str">"2026-12-01T16:20:00Z"</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+</div>
+<nav class="pager" aria-label="Pagination"><a class="prev" href="rates.html"><span class="dir">← Previous</span><span class="title">Rates &amp; carriers</span></a><a class="next" href="tracking.html"><span class="dir">Next →</span><span class="title">Tracking</span></a></nav>
+<footer class="site-footer">
+  <div>Documentación ficticia creada para pruebas de QA de IonMind Sentinel. No corresponde a ningún servicio real.</div>
+  <div class="foot-row"><span>Rutalab Shipping API · v2 · Base URL <code>https://api.rutalab.example/v2</code></span><span>Los nombres de carriers y empresas de esta documentación son inventados.</span></div>
+</footer>
+</main>
+</div>
+</body>
+</html>

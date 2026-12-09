@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Addresses - Rutalab Shipping API</title>
+<meta name="description" content="Validate addresses before you ship and keep the ones you reuse, like warehouses and return centers, in an address book.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+<header class="site-header">
+  <label for="nav-toggle" class="menu-btn" aria-label="Toggle navigation"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
+  <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+<defs><linearGradient id="rlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d55f0"/><stop offset="1" stop-color="#3b2aa3"/></linearGradient></defs>
+<rect width="32" height="32" rx="8" fill="url(#rlg)"/>
+<path d="M8 23 L8 11 Q8 8 11 8 L17 8 Q21 8 21 12 Q21 16 17 16 L12 16 L22 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="8" cy="23.5" r="2.4" fill="#f0743a"/><circle cx="23" cy="24.2" r="2.4" fill="#fff"/>
+</svg><span>Rutalab</span><span class="divider"></span><span class="product">Shipping API</span></a>
+  <span class="pill">v2</span>
+  <div class="header-links">
+    <a href="index.html">Guides</a>
+    <a href="shipments.html">API reference</a>
+    <a href="changelog.html">Changelog</a>
+    <a class="btn" href="authentication.html">Get API keys</a>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Documentation">
+<div class="group"><p class="group-title">Get started</p><ul>
+<li><a href="index.html">Overview</a>
+</li>
+<li><a href="authentication.html">Authentication</a>
+</li>
+<li><a href="index.html#environments">Environments</a>
+</li>
+<li><a href="index.html#pagination">Pagination</a>
+</li>
+<li><a href="index.html#errors">Errors</a>
+</li>
+<li><a href="index.html#idempotency">Idempotency</a>
+</li>
+<li><a href="index.html#rate-limits">Rate limits</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Shipping</p><ul>
+<li><a href="shipments.html">Shipments</a>
+</li>
+<li><a href="rates.html">Rates &amp; carriers</a>
+</li>
+<li><a href="labels.html">Labels</a>
+</li>
+<li><a href="tracking.html">Tracking</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Addresses & packages</p><ul>
+<li><a href="addresses.html" class="active" aria-current="page">Addresses</a>
+<ul class="sub">
+<li><a href="#validate-address"><span class="method post">POST</span>Validate an address</a></li>
+<li><a href="#create-address"><span class="method post">POST</span>Save an address</a></li>
+<li><a href="#list-addresses"><span class="method get">GET</span>List addresses</a></li>
+</ul>
+</li>
+<li><a href="parcels.html">Parcel templates</a>
+</li>
+<li><a href="customs.html">Customs declarations</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Operations</p><ul>
+<li><a href="pickups.html">Pickups</a>
+</li>
+<li><a href="returns.html">Returns</a>
+</li>
+<li><a href="manifests.html">Manifests</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Notifications</p><ul>
+<li><a href="webhooks.html">Webhooks</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Resources</p><ul>
+<li><a href="changelog.html">API changelog</a>
+</li>
+</ul></div>
+</nav>
+<main class="content">
+<div class="content-inner">
+<div class="breadcrumbs"><a href="index.html">API reference</a><span>/</span>Addresses &amp; packages</div>
+<h1>Addresses</h1>
+<p class="lede">Validate addresses before you ship and keep the ones you reuse, like warehouses and return centers, in an address book.</p>
+<div class="base-url"><span class="label">Endpoints</span><a href="#validate-address"><span class="method post">POST</span></a> <a href="#create-address"><span class="method post">POST</span></a> <a href="#list-addresses"><span class="method get">GET</span></a><span class="pill">3 endpoints</span></div>
+<h3 id="address-object">The address object</h3><p>Used inline in shipments, rates, pickups and returns.</p><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>name</code></td><td class="type">string</td><td><span class="req">required</span></td><td>Contact name.</td></tr><tr><td class="name"><code>company</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>Company name.</td></tr><tr><td class="name"><code>street1</code></td><td class="type">string</td><td><span class="req">required</span></td><td>Street and number.</td></tr><tr><td class="name"><code>street2</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>Apartment, floor, suite.</td></tr><tr><td class="name"><code>city</code></td><td class="type">string</td><td><span class="req">required</span></td><td>City.</td></tr><tr><td class="name"><code>state</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>State or region code.</td></tr><tr><td class="name"><code>postal_code</code></td><td class="type">string</td><td><span class="req">required</span></td><td>Postal code.</td></tr><tr><td class="name"><code>country</code></td><td class="type">string</td><td><span class="req">required</span></td><td>ISO 3166-1 alpha-2 country code, e.g. <code>CL</code>.</td></tr><tr><td class="name"><code>phone</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>Phone in international format. Required by some carriers.</td></tr><tr><td class="name"><code>email</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>Email for delivery notifications.</td></tr><tr><td class="name"><code>is_residential</code></td><td class="type">boolean</td><td><span class="opt">optional</span></td><td>Whether the address is a residence. Detected automatically if omitted.</td></tr></tbody></table></div>
+
+<section class="endpoint" id="validate-address">
+  <h2>Validate an address<span class="badge-new">New</span><a class="anchor" href="#validate-address" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method post">POST</span> <code>/v2/addresses/validate</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Checks an address against postal data and returns a normalized version with suggestions. Nothing is stored.</p><h4>Body parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>street1</code></td><td class="type">string</td><td><span class="req">required</span></td><td>Street and number.</td></tr><tr><td class="name"><code>street2</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>Apartment, floor, suite.</td></tr><tr><td class="name"><code>city</code></td><td class="type">string</td><td><span class="req">required</span></td><td>City.</td></tr><tr><td class="name"><code>state</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>State or region code.</td></tr><tr><td class="name"><code>postal_code</code></td><td class="type">string</td><td><span class="req">required</span></td><td>Postal code.</td></tr><tr><td class="name"><code>country</code></td><td class="type">string</td><td><span class="req">required</span></td><td>ISO 3166-1 alpha-2 country code, e.g. <code>CL</code>.</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">422</span></td><td><code>validation_error</code></td><td><code>country</code> is missing or not supported.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/addresses/validate \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span> \
+  <span class="tk-flag">-H</span> <span class="tk-str">"Content-Type: application/json"</span> \
+  <span class="tk-flag">-d</span> <span class="tk-str">'{
+  "street1": "av las palmeras 455",
+  "city": "valparaiso",
+  "postal_code": "2340000",
+  "country": "CL"
+}'</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 200 OK</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"valid"</span>: <span class="tk-lit">true</span>,
+  <span class="tk-key">"normalized"</span>: {
+    <span class="tk-key">"street1"</span>: <span class="tk-str">"Av. Las Palmeras 455"</span>,
+    <span class="tk-key">"city"</span>: <span class="tk-str">"Valparaíso"</span>,
+    <span class="tk-key">"state"</span>: <span class="tk-str">"VS"</span>,
+    <span class="tk-key">"postal_code"</span>: <span class="tk-str">"2340000"</span>,
+    <span class="tk-key">"country"</span>: <span class="tk-str">"CL"</span>
+  },
+  <span class="tk-key">"is_residential"</span>: <span class="tk-lit">true</span>,
+  <span class="tk-key">"messages"</span>: [
+    {
+      <span class="tk-key">"code"</span>: <span class="tk-str">"street_normalized"</span>,
+      <span class="tk-key">"text"</span>: <span class="tk-str">"Street name was standardized."</span>
+    }
+  ]
+}</code></pre></div></div>
+  </div>
+</section>
+
+<section class="endpoint" id="create-address">
+  <h2>Save an address<span class="badge-new">New</span><a class="anchor" href="#create-address" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method post">POST</span> <code>/v2/addresses</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Saves an address to your address book so you can reuse its ID as <code>origin</code> or <code>destination</code>. Pass <code>verify=true</code> to reject addresses that fail validation.</p><h4>Body parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>name</code></td><td class="type">string</td><td><span class="req">required</span></td><td>Contact name.</td></tr><tr><td class="name"><code>company</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>Company name.</td></tr><tr><td class="name"><code>street1</code></td><td class="type">string</td><td><span class="req">required</span></td><td>Street and number.</td></tr><tr><td class="name"><code>street2</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>Apartment, floor, suite.</td></tr><tr><td class="name"><code>city</code></td><td class="type">string</td><td><span class="req">required</span></td><td>City.</td></tr><tr><td class="name"><code>state</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>State or region code.</td></tr><tr><td class="name"><code>postal_code</code></td><td class="type">string</td><td><span class="req">required</span></td><td>Postal code.</td></tr><tr><td class="name"><code>country</code></td><td class="type">string</td><td><span class="req">required</span></td><td>ISO 3166-1 alpha-2 country code, e.g. <code>CL</code>.</td></tr><tr><td class="name"><code>phone</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>Phone in international format. Required by some carriers.</td></tr><tr><td class="name"><code>email</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>Email for delivery notifications.</td></tr><tr><td class="name"><code>is_residential</code></td><td class="type">boolean</td><td><span class="opt">optional</span></td><td>Whether the address is a residence. Detected automatically if omitted.</td></tr><tr><td class="name"><code>verify</code></td><td class="type">boolean</td><td><span class="opt">optional</span></td><td>Validate before saving. Default <code>false</code>.</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">422</span></td><td><code>address_unverifiable</code></td><td><code>verify</code> was true and the address could not be validated.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/addresses \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span> \
+  <span class="tk-flag">-H</span> <span class="tk-str">"Content-Type: application/json"</span> \
+  <span class="tk-flag">-d</span> <span class="tk-str">'{
+  "name": "Bodega Norte",
+  "company": "Tienda Lumen",
+  "street1": "Calle Los Aromos 1234",
+  "city": "Santiago",
+  "state": "RM",
+  "postal_code": "8320000",
+  "country": "CL",
+  "phone": "+56 2 2000 0000",
+  "email": "envios@tienda-lumen.example",
+  "verify": true
+}'</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 201 Created</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"id"</span>: <span class="tk-str">"adr_3LwQ8sNe"</span>,
+  <span class="tk-key">"object"</span>: <span class="tk-str">"address"</span>,
+  <span class="tk-key">"name"</span>: <span class="tk-str">"Bodega Norte"</span>,
+  <span class="tk-key">"company"</span>: <span class="tk-str">"Tienda Lumen"</span>,
+  <span class="tk-key">"street1"</span>: <span class="tk-str">"Calle Los Aromos 1234"</span>,
+  <span class="tk-key">"city"</span>: <span class="tk-str">"Santiago"</span>,
+  <span class="tk-key">"state"</span>: <span class="tk-str">"RM"</span>,
+  <span class="tk-key">"postal_code"</span>: <span class="tk-str">"8320000"</span>,
+  <span class="tk-key">"country"</span>: <span class="tk-str">"CL"</span>,
+  <span class="tk-key">"phone"</span>: <span class="tk-str">"+56 2 2000 0000"</span>,
+  <span class="tk-key">"email"</span>: <span class="tk-str">"envios@tienda-lumen.example"</span>,
+  <span class="tk-key">"is_residential"</span>: <span class="tk-lit">false</span>,
+  <span class="tk-key">"verified"</span>: <span class="tk-lit">true</span>,
+  <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-11-20T10:00:00Z"</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+<section class="endpoint" id="list-addresses">
+  <h2>List addresses<span class="badge-new">New</span><a class="anchor" href="#list-addresses" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method get">GET</span> <code>/v2/addresses</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Returns the saved addresses of your account, newest first.</p><h4>Query parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>country</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>Filter by country code.</td></tr><tr><td class="name"><code>page</code></td><td class="type">integer</td><td><span class="opt">optional</span></td><td>Page number, starting at <code>1</code>.</td></tr><tr><td class="name"><code>per_page</code></td><td class="type">integer</td><td><span class="opt">optional</span></td><td>Items per page. Default <code>20</code>, max <code>100</code>.</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> <span class="tk-flag">-G</span> https://api.rutalab.example/v2/addresses \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span> \
+  <span class="tk-flag">--data-urlencode</span> <span class="tk-str">"country=CL"</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 200 OK</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"object"</span>: <span class="tk-str">"list"</span>,
+  <span class="tk-key">"data"</span>: [
+    {
+      <span class="tk-key">"id"</span>: <span class="tk-str">"adr_3LwQ8sNe"</span>,
+      <span class="tk-key">"object"</span>: <span class="tk-str">"address"</span>,
+      <span class="tk-key">"name"</span>: <span class="tk-str">"Bodega Norte"</span>,
+      <span class="tk-key">"company"</span>: <span class="tk-str">"Tienda Lumen"</span>,
+      <span class="tk-key">"street1"</span>: <span class="tk-str">"Calle Los Aromos 1234"</span>,
+      <span class="tk-key">"city"</span>: <span class="tk-str">"Santiago"</span>,
+      <span class="tk-key">"state"</span>: <span class="tk-str">"RM"</span>,
+      <span class="tk-key">"postal_code"</span>: <span class="tk-str">"8320000"</span>,
+      <span class="tk-key">"country"</span>: <span class="tk-str">"CL"</span>,
+      <span class="tk-key">"phone"</span>: <span class="tk-str">"+56 2 2000 0000"</span>,
+      <span class="tk-key">"email"</span>: <span class="tk-str">"envios@tienda-lumen.example"</span>,
+      <span class="tk-key">"is_residential"</span>: <span class="tk-lit">false</span>,
+      <span class="tk-key">"verified"</span>: <span class="tk-lit">true</span>,
+      <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-11-20T10:00:00Z"</span>
+    }
+  ],
+  <span class="tk-key">"page"</span>: <span class="tk-num">1</span>,
+  <span class="tk-key">"per_page"</span>: <span class="tk-num">20</span>,
+  <span class="tk-key">"total"</span>: <span class="tk-num">1</span>,
+  <span class="tk-key">"has_more"</span>: <span class="tk-lit">false</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+</div>
+<nav class="pager" aria-label="Pagination"><a class="prev" href="tracking.html"><span class="dir">← Previous</span><span class="title">Tracking</span></a><a class="next" href="parcels.html"><span class="dir">Next →</span><span class="title">Parcel templates</span></a></nav>
+<footer class="site-footer">
+  <div>Documentación ficticia creada para pruebas de QA de IonMind Sentinel. No corresponde a ningún servicio real.</div>
+  <div class="foot-row"><span>Rutalab Shipping API · v2 · Base URL <code>https://api.rutalab.example/v2</code></span><span>Los nombres de carriers y empresas de esta documentación son inventados.</span></div>
+</footer>
+</main>
+</div>
+</body>
+</html>

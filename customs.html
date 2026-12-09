@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customs declarations - Rutalab Shipping API</title>
+<meta name="description" content="International shipments need a customs declaration describing what is inside, its value and its origin.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+<header class="site-header">
+  <label for="nav-toggle" class="menu-btn" aria-label="Toggle navigation"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
+  <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+<defs><linearGradient id="rlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d55f0"/><stop offset="1" stop-color="#3b2aa3"/></linearGradient></defs>
+<rect width="32" height="32" rx="8" fill="url(#rlg)"/>
+<path d="M8 23 L8 11 Q8 8 11 8 L17 8 Q21 8 21 12 Q21 16 17 16 L12 16 L22 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="8" cy="23.5" r="2.4" fill="#f0743a"/><circle cx="23" cy="24.2" r="2.4" fill="#fff"/>
+</svg><span>Rutalab</span><span class="divider"></span><span class="product">Shipping API</span></a>
+  <span class="pill">v2</span>
+  <div class="header-links">
+    <a href="index.html">Guides</a>
+    <a href="shipments.html">API reference</a>
+    <a href="changelog.html">Changelog</a>
+    <a class="btn" href="authentication.html">Get API keys</a>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Documentation">
+<div class="group"><p class="group-title">Get started</p><ul>
+<li><a href="index.html">Overview</a>
+</li>
+<li><a href="authentication.html">Authentication</a>
+</li>
+<li><a href="index.html#environments">Environments</a>
+</li>
+<li><a href="index.html#pagination">Pagination</a>
+</li>
+<li><a href="index.html#errors">Errors</a>
+</li>
+<li><a href="index.html#idempotency">Idempotency</a>
+</li>
+<li><a href="index.html#rate-limits">Rate limits</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Shipping</p><ul>
+<li><a href="shipments.html">Shipments</a>
+</li>
+<li><a href="rates.html">Rates &amp; carriers</a>
+</li>
+<li><a href="labels.html">Labels</a>
+</li>
+<li><a href="tracking.html">Tracking</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Addresses & packages</p><ul>
+<li><a href="addresses.html">Addresses</a>
+</li>
+<li><a href="parcels.html">Parcel templates</a>
+</li>
+<li><a href="customs.html" class="active" aria-current="page">Customs declarations</a>
+<ul class="sub">
+<li><a href="#create-customs-declaration"><span class="method post">POST</span>Create a customs declaration</a></li>
+<li><a href="#retrieve-customs-declaration"><span class="method get">GET</span>Retrieve a customs declaration</a></li>
+</ul>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Operations</p><ul>
+<li><a href="pickups.html">Pickups</a>
+</li>
+<li><a href="returns.html">Returns</a>
+</li>
+<li><a href="manifests.html">Manifests</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Notifications</p><ul>
+<li><a href="webhooks.html">Webhooks</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Resources</p><ul>
+<li><a href="changelog.html">API changelog</a>
+</li>
+</ul></div>
+</nav>
+<main class="content">
+<div class="content-inner">
+<div class="breadcrumbs"><a href="index.html">API reference</a><span>/</span>Addresses &amp; packages</div>
+<h1>Customs declarations</h1>
+<p class="lede">International shipments need a customs declaration describing what is inside, its value and its origin.</p>
+<div class="base-url"><span class="label">Endpoints</span><a href="#create-customs-declaration"><span class="method post">POST</span></a> <a href="#retrieve-customs-declaration"><span class="method get">GET</span></a><span class="pill">2 endpoints</span></div>
+
+
+<section class="endpoint" id="create-customs-declaration">
+  <h2>Create a customs declaration<span class="badge-new">New</span><a class="anchor" href="#create-customs-declaration" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method post">POST</span> <code>/v2/customs-declarations</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Creates the customs information required for international shipments. Pass the returned ID as <code>customs_declaration_id</code> when you <a href="shipments.html#create-shipment">create the shipment</a>.</p><h4>Body parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>contents_type</code></td><td class="type">string</td><td><span class="req">required</span></td><td><code>merchandise</code>, <code>documents</code>, <code>gift</code>, <code>sample</code> or <code>return</code>.</td></tr><tr><td class="name"><code>items</code></td><td class="type">array</td><td><span class="req">required</span></td><td>Up to 50 items, see below.</td></tr><tr><td class="name"><code>items[].description</code></td><td class="type">string</td><td><span class="req">required</span></td><td>What the item is, in plain words.</td></tr><tr><td class="name"><code>items[].quantity</code></td><td class="type">integer</td><td><span class="req">required</span></td><td>Number of units.</td></tr><tr><td class="name"><code>items[].net_weight</code></td><td class="type">number</td><td><span class="req">required</span></td><td>Total weight of the units.</td></tr><tr><td class="name"><code>items[].mass_unit</code></td><td class="type">string</td><td><span class="req">required</span></td><td><code>kg</code>, <code>g</code>, <code>lb</code> or <code>oz</code>.</td></tr><tr><td class="name"><code>items[].value_amount</code></td><td class="type">string</td><td><span class="req">required</span></td><td>Total value as a decimal string.</td></tr><tr><td class="name"><code>items[].value_currency</code></td><td class="type">string</td><td><span class="req">required</span></td><td>ISO 4217 currency code.</td></tr><tr><td class="name"><code>items[].hs_code</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>Harmonized System tariff code.</td></tr><tr><td class="name"><code>items[].origin_country</code></td><td class="type">string</td><td><span class="req">required</span></td><td>Country of manufacture (ISO 3166-1 alpha-2).</td></tr><tr><td class="name"><code>non_delivery_option</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td><code>return</code> (default) or <code>abandon</code>.</td></tr><tr><td class="name"><code>incoterm</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td><code>DAP</code> (default) or <code>DDP</code>.</td></tr><tr><td class="name"><code>certify_signer</code></td><td class="type">string</td><td><span class="req">required</span></td><td>Name of the person certifying the declaration.</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">422</span></td><td><code>validation_error</code></td><td>An item has no value, or the total exceeds the limit for <code>gift</code>.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/customs-declarations \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span> \
+  <span class="tk-flag">-H</span> <span class="tk-str">"Content-Type: application/json"</span> \
+  <span class="tk-flag">-d</span> <span class="tk-str">'{
+  "contents_type": "merchandise",
+  "non_delivery_option": "return",
+  "incoterm": "DAP",
+  "certify_signer": "Laura Méndez",
+  "items": [
+    {
+      "description": "Cotton t-shirt",
+      "quantity": 2,
+      "net_weight": 0.4,
+      "mass_unit": "kg",
+      "value_amount": "18.00",
+      "value_currency": "USD",
+      "hs_code": "6109.10",
+      "origin_country": "CL"
+    }
+  ]
+}'</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 201 Created</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"id"</span>: <span class="tk-str">"cus_Hn4b7TqA"</span>,
+  <span class="tk-key">"object"</span>: <span class="tk-str">"customs_declaration"</span>,
+  <span class="tk-key">"contents_type"</span>: <span class="tk-str">"merchandise"</span>,
+  <span class="tk-key">"non_delivery_option"</span>: <span class="tk-str">"return"</span>,
+  <span class="tk-key">"incoterm"</span>: <span class="tk-str">"DAP"</span>,
+  <span class="tk-key">"certify_signer"</span>: <span class="tk-str">"Laura Méndez"</span>,
+  <span class="tk-key">"items"</span>: [
+    {
+      <span class="tk-key">"description"</span>: <span class="tk-str">"Cotton t-shirt"</span>,
+      <span class="tk-key">"quantity"</span>: <span class="tk-num">2</span>,
+      <span class="tk-key">"net_weight"</span>: <span class="tk-num">0.4</span>,
+      <span class="tk-key">"mass_unit"</span>: <span class="tk-str">"kg"</span>,
+      <span class="tk-key">"value_amount"</span>: <span class="tk-str">"18.00"</span>,
+      <span class="tk-key">"value_currency"</span>: <span class="tk-str">"USD"</span>,
+      <span class="tk-key">"hs_code"</span>: <span class="tk-str">"6109.10"</span>,
+      <span class="tk-key">"origin_country"</span>: <span class="tk-str">"CL"</span>
+    }
+  ],
+  <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-12-01T13:55:00Z"</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+<section class="endpoint" id="retrieve-customs-declaration">
+  <h2>Retrieve a customs declaration<span class="badge-new">New</span><a class="anchor" href="#retrieve-customs-declaration" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method get">GET</span> <code>/v2/customs-declarations/{declaration_id}</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Retrieves a customs declaration and its items.</p><h4>Path parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>declaration_id</code></td><td class="type">string</td><td><span class="req">required</span></td><td>The declaration ID (<code>cus_…</code>).</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">404</span></td><td><code>resource_not_found</code></td><td>No customs declaration exists with that ID in this mode.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/customs-declarations/cus_Hn4b7TqA \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 200 OK</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"id"</span>: <span class="tk-str">"cus_Hn4b7TqA"</span>,
+  <span class="tk-key">"object"</span>: <span class="tk-str">"customs_declaration"</span>,
+  <span class="tk-key">"contents_type"</span>: <span class="tk-str">"merchandise"</span>,
+  <span class="tk-key">"non_delivery_option"</span>: <span class="tk-str">"return"</span>,
+  <span class="tk-key">"incoterm"</span>: <span class="tk-str">"DAP"</span>,
+  <span class="tk-key">"certify_signer"</span>: <span class="tk-str">"Laura Méndez"</span>,
+  <span class="tk-key">"items"</span>: [
+    {
+      <span class="tk-key">"description"</span>: <span class="tk-str">"Cotton t-shirt"</span>,
+      <span class="tk-key">"quantity"</span>: <span class="tk-num">2</span>,
+      <span class="tk-key">"net_weight"</span>: <span class="tk-num">0.4</span>,
+      <span class="tk-key">"mass_unit"</span>: <span class="tk-str">"kg"</span>,
+      <span class="tk-key">"value_amount"</span>: <span class="tk-str">"18.00"</span>,
+      <span class="tk-key">"value_currency"</span>: <span class="tk-str">"USD"</span>,
+      <span class="tk-key">"hs_code"</span>: <span class="tk-str">"6109.10"</span>,
+      <span class="tk-key">"origin_country"</span>: <span class="tk-str">"CL"</span>
+    }
+  ],
+  <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-12-01T13:55:00Z"</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+</div>
+<nav class="pager" aria-label="Pagination"><a class="prev" href="parcels.html"><span class="dir">← Previous</span><span class="title">Parcel templates</span></a><a class="next" href="pickups.html"><span class="dir">Next →</span><span class="title">Pickups</span></a></nav>
+<footer class="site-footer">
+  <div>Documentación ficticia creada para pruebas de QA de IonMind Sentinel. No corresponde a ningún servicio real.</div>
+  <div class="foot-row"><span>Rutalab Shipping API · v2 · Base URL <code>https://api.rutalab.example/v2</code></span><span>Los nombres de carriers y empresas de esta documentación son inventados.</span></div>
+</footer>
+</main>
+</div>
+</body>
+</html>

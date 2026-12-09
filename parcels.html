@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcel templates - Rutalab Shipping API</title>
+<meta name="description" content="Parcels describe what you ship: dimensions and weight. Templates save the packaging you use every day.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+<header class="site-header">
+  <label for="nav-toggle" class="menu-btn" aria-label="Toggle navigation"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
+  <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+<defs><linearGradient id="rlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d55f0"/><stop offset="1" stop-color="#3b2aa3"/></linearGradient></defs>
+<rect width="32" height="32" rx="8" fill="url(#rlg)"/>
+<path d="M8 23 L8 11 Q8 8 11 8 L17 8 Q21 8 21 12 Q21 16 17 16 L12 16 L22 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="8" cy="23.5" r="2.4" fill="#f0743a"/><circle cx="23" cy="24.2" r="2.4" fill="#fff"/>
+</svg><span>Rutalab</span><span class="divider"></span><span class="product">Shipping API</span></a>
+  <span class="pill">v2</span>
+  <div class="header-links">
+    <a href="index.html">Guides</a>
+    <a href="shipments.html">API reference</a>
+    <a href="changelog.html">Changelog</a>
+    <a class="btn" href="authentication.html">Get API keys</a>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Documentation">
+<div class="group"><p class="group-title">Get started</p><ul>
+<li><a href="index.html">Overview</a>
+</li>
+<li><a href="authentication.html">Authentication</a>
+</li>
+<li><a href="index.html#environments">Environments</a>
+</li>
+<li><a href="index.html#pagination">Pagination</a>
+</li>
+<li><a href="index.html#errors">Errors</a>
+</li>
+<li><a href="index.html#idempotency">Idempotency</a>
+</li>
+<li><a href="index.html#rate-limits">Rate limits</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Shipping</p><ul>
+<li><a href="shipments.html">Shipments</a>
+</li>
+<li><a href="rates.html">Rates &amp; carriers</a>
+</li>
+<li><a href="labels.html">Labels</a>
+</li>
+<li><a href="tracking.html">Tracking</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Addresses & packages</p><ul>
+<li><a href="addresses.html">Addresses</a>
+</li>
+<li><a href="parcels.html" class="active" aria-current="page">Parcel templates</a>
+<ul class="sub">
+<li><a href="#create-parcel-template"><span class="method post">POST</span>Create a parcel template</a></li>
+<li><a href="#list-parcel-templates"><span class="method get">GET</span>List parcel templates</a></li>
+<li><a href="#delete-parcel-template"><span class="method delete">DELETE</span>Delete a parcel template</a></li>
+</ul>
+</li>
+<li><a href="customs.html">Customs declarations</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Operations</p><ul>
+<li><a href="pickups.html">Pickups</a>
+</li>
+<li><a href="returns.html">Returns</a>
+</li>
+<li><a href="manifests.html">Manifests</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Notifications</p><ul>
+<li><a href="webhooks.html">Webhooks</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Resources</p><ul>
+<li><a href="changelog.html">API changelog</a>
+</li>
+</ul></div>
+</nav>
+<main class="content">
+<div class="content-inner">
+<div class="breadcrumbs"><a href="index.html">API reference</a><span>/</span>Addresses &amp; packages</div>
+<h1>Parcel templates</h1>
+<p class="lede">Parcels describe what you ship: dimensions and weight. Templates save the packaging you use every day.</p>
+<div class="base-url"><span class="label">Endpoints</span><a href="#create-parcel-template"><span class="method post">POST</span></a> <a href="#list-parcel-templates"><span class="method get">GET</span></a> <a href="#delete-parcel-template"><span class="method delete">DELETE</span></a><span class="pill">3 endpoints</span></div>
+<h3>The parcel object</h3><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>length</code></td><td class="type">number</td><td><span class="req">required</span></td><td>Length.</td></tr><tr><td class="name"><code>width</code></td><td class="type">number</td><td><span class="req">required</span></td><td>Width.</td></tr><tr><td class="name"><code>height</code></td><td class="type">number</td><td><span class="req">required</span></td><td>Height.</td></tr><tr><td class="name"><code>distance_unit</code></td><td class="type">string</td><td><span class="req">required</span></td><td><code>cm</code> or <code>in</code>.</td></tr><tr><td class="name"><code>weight</code></td><td class="type">number</td><td><span class="req">required</span></td><td>Total weight including packaging.</td></tr><tr><td class="name"><code>mass_unit</code></td><td class="type">string</td><td><span class="req">required</span></td><td><code>kg</code>, <code>g</code>, <code>lb</code> or <code>oz</code>.</td></tr><tr><td class="name"><code>template</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>A parcel template ID. Replaces the dimension fields.</td></tr></tbody></table></div>
+
+<section class="endpoint" id="create-parcel-template">
+  <h2>Create a parcel template<span class="badge-new">New</span><a class="anchor" href="#create-parcel-template" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method post">POST</span> <code>/v2/parcel-templates</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Saves the dimensions of a box or envelope you use often. Reference it in a shipment with <code>{"template": "tpl_…", "weight": 1.4}</code>.</p><h4>Body parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>name</code></td><td class="type">string</td><td><span class="req">required</span></td><td>Display name.</td></tr><tr><td class="name"><code>length</code></td><td class="type">number</td><td><span class="req">required</span></td><td>Length.</td></tr><tr><td class="name"><code>width</code></td><td class="type">number</td><td><span class="req">required</span></td><td>Width.</td></tr><tr><td class="name"><code>height</code></td><td class="type">number</td><td><span class="req">required</span></td><td>Height.</td></tr><tr><td class="name"><code>distance_unit</code></td><td class="type">string</td><td><span class="req">required</span></td><td><code>cm</code> or <code>in</code>.</td></tr><tr><td class="name"><code>weight</code></td><td class="type">number</td><td><span class="opt">optional</span></td><td>Empty weight of the packaging.</td></tr><tr><td class="name"><code>mass_unit</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td><code>kg</code>, <code>g</code>, <code>lb</code> or <code>oz</code>. Required with <code>weight</code>.</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">422</span></td><td><code>validation_error</code></td><td>A dimension is zero or a unit is not supported.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/parcel-templates \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span> \
+  <span class="tk-flag">-H</span> <span class="tk-str">"Content-Type: application/json"</span> \
+  <span class="tk-flag">-d</span> <span class="tk-str">'{
+  "name": "Caja mediana",
+  "length": 30,
+  "width": 20,
+  "height": 12,
+  "distance_unit": "cm",
+  "weight": 0.35,
+  "mass_unit": "kg"
+}'</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 201 Created</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"id"</span>: <span class="tk-str">"tpl_Box30x20"</span>,
+  <span class="tk-key">"object"</span>: <span class="tk-str">"parcel_template"</span>,
+  <span class="tk-key">"name"</span>: <span class="tk-str">"Caja mediana"</span>,
+  <span class="tk-key">"length"</span>: <span class="tk-num">30</span>,
+  <span class="tk-key">"width"</span>: <span class="tk-num">20</span>,
+  <span class="tk-key">"height"</span>: <span class="tk-num">12</span>,
+  <span class="tk-key">"distance_unit"</span>: <span class="tk-str">"cm"</span>,
+  <span class="tk-key">"weight"</span>: <span class="tk-num">0.35</span>,
+  <span class="tk-key">"mass_unit"</span>: <span class="tk-str">"kg"</span>,
+  <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-11-18T09:12:00Z"</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+<section class="endpoint" id="list-parcel-templates">
+  <h2>List parcel templates<span class="badge-new">New</span><a class="anchor" href="#list-parcel-templates" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method get">GET</span> <code>/v2/parcel-templates</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Returns your parcel templates.</p><h4>Query parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>page</code></td><td class="type">integer</td><td><span class="opt">optional</span></td><td>Page number, starting at <code>1</code>.</td></tr><tr><td class="name"><code>per_page</code></td><td class="type">integer</td><td><span class="opt">optional</span></td><td>Items per page. Default <code>20</code>, max <code>100</code>.</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/parcel-templates \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 200 OK</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"object"</span>: <span class="tk-str">"list"</span>,
+  <span class="tk-key">"data"</span>: [
+    {
+      <span class="tk-key">"id"</span>: <span class="tk-str">"tpl_Box30x20"</span>,
+      <span class="tk-key">"object"</span>: <span class="tk-str">"parcel_template"</span>,
+      <span class="tk-key">"name"</span>: <span class="tk-str">"Caja mediana"</span>,
+      <span class="tk-key">"length"</span>: <span class="tk-num">30</span>,
+      <span class="tk-key">"width"</span>: <span class="tk-num">20</span>,
+      <span class="tk-key">"height"</span>: <span class="tk-num">12</span>,
+      <span class="tk-key">"distance_unit"</span>: <span class="tk-str">"cm"</span>,
+      <span class="tk-key">"weight"</span>: <span class="tk-num">0.35</span>,
+      <span class="tk-key">"mass_unit"</span>: <span class="tk-str">"kg"</span>,
+      <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-11-18T09:12:00Z"</span>
+    },
+    {
+      <span class="tk-key">"id"</span>: <span class="tk-str">"tpl_Env25x35"</span>,
+      <span class="tk-key">"object"</span>: <span class="tk-str">"parcel_template"</span>,
+      <span class="tk-key">"name"</span>: <span class="tk-str">"Sobre acolchado"</span>,
+      <span class="tk-key">"length"</span>: <span class="tk-num">35</span>,
+      <span class="tk-key">"width"</span>: <span class="tk-num">25</span>,
+      <span class="tk-key">"height"</span>: <span class="tk-num">2</span>,
+      <span class="tk-key">"distance_unit"</span>: <span class="tk-str">"cm"</span>,
+      <span class="tk-key">"weight"</span>: <span class="tk-num">0.05</span>,
+      <span class="tk-key">"mass_unit"</span>: <span class="tk-str">"kg"</span>,
+      <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-11-18T09:12:00Z"</span>
+    }
+  ],
+  <span class="tk-key">"page"</span>: <span class="tk-num">1</span>,
+  <span class="tk-key">"per_page"</span>: <span class="tk-num">20</span>,
+  <span class="tk-key">"total"</span>: <span class="tk-num">2</span>,
+  <span class="tk-key">"has_more"</span>: <span class="tk-lit">false</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+<section class="endpoint" id="delete-parcel-template">
+  <h2>Delete a parcel template<span class="badge-new">New</span><a class="anchor" href="#delete-parcel-template" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method delete">DELETE</span> <code>/v2/parcel-templates/{template_id}</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Deletes a template. Shipments that already used it keep their parcel dimensions.</p><h4>Path parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>template_id</code></td><td class="type">string</td><td><span class="req">required</span></td><td>The template ID (<code>tpl_…</code>).</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">404</span></td><td><code>resource_not_found</code></td><td>No parcel template exists with that ID in this mode.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> <span class="tk-flag">-X</span> DELETE https://api.rutalab.example/v2/parcel-templates/tpl_Box30x20 \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 200 OK</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"id"</span>: <span class="tk-str">"tpl_Box30x20"</span>,
+  <span class="tk-key">"object"</span>: <span class="tk-str">"parcel_template"</span>,
+  <span class="tk-key">"deleted"</span>: <span class="tk-lit">true</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+</div>
+<nav class="pager" aria-label="Pagination"><a class="prev" href="addresses.html"><span class="dir">← Previous</span><span class="title">Addresses</span></a><a class="next" href="customs.html"><span class="dir">Next →</span><span class="title">Customs declarations</span></a></nav>
+<footer class="site-footer">
+  <div>Documentación ficticia creada para pruebas de QA de IonMind Sentinel. No corresponde a ningún servicio real.</div>
+  <div class="foot-row"><span>Rutalab Shipping API · v2 · Base URL <code>https://api.rutalab.example/v2</code></span><span>Los nombres de carriers y empresas de esta documentación son inventados.</span></div>
+</footer>
+</main>
+</div>
+</body>
+</html>

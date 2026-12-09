@@ -1,6 +1,117 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Authentication - Rutalab Shipping API</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:24px;line-height:1.55;color:#1f2328}nav{padding:10px 0;border-bottom:1px solid #ddd;margin-bottom:18px}nav a{margin-right:14px}code{background:#f3f3f3;padding:1px 5px;border-radius:4px}pre{background:#f6f8fa;padding:12px;overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px 10px;text-align:left}footer{margin-top:40px;font-size:12px;color:#777;border-top:1px solid #ddd;padding-top:10px}</style></head><body>
-<nav><a href="index.html">Overview</a><a href="authentication.html">Authentication</a><a href="shipments.html">Shipments</a><a href="rates.html">Rates</a><a href="webhooks.html">Webhooks</a><a href="changelog.html">Changelog</a></nav>
-<h1>Authentication</h1><p>Send your API key in the <code>X-Api-Key</code> header. Keys are created in the Rutalab console. Requests without a valid key return <code>401 Unauthorized</code>.</p><pre>curl https://api.rutalab.example/v2/shipments -H "X-Api-Key: rl_test_123"</pre>
-<footer>Documentación ficticia creada para pruebas de QA de IonMind Sentinel. No corresponde a ningún servicio real.</footer>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Authentication - Rutalab Shipping API</title>
+<meta name="description" content="Every request to the Rutalab Shipping API is authenticated with an API key.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+<header class="site-header">
+  <label for="nav-toggle" class="menu-btn" aria-label="Toggle navigation"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
+  <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+<defs><linearGradient id="rlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d55f0"/><stop offset="1" stop-color="#3b2aa3"/></linearGradient></defs>
+<rect width="32" height="32" rx="8" fill="url(#rlg)"/>
+<path d="M8 23 L8 11 Q8 8 11 8 L17 8 Q21 8 21 12 Q21 16 17 16 L12 16 L22 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="8" cy="23.5" r="2.4" fill="#f0743a"/><circle cx="23" cy="24.2" r="2.4" fill="#fff"/>
+</svg><span>Rutalab</span><span class="divider"></span><span class="product">Shipping API</span></a>
+  <span class="pill">v2</span>
+  <div class="header-links">
+    <a href="index.html">Guides</a>
+    <a href="shipments.html">API reference</a>
+    <a href="changelog.html">Changelog</a>
+    <a class="btn" href="authentication.html">Get API keys</a>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Documentation">
+<div class="group"><p class="group-title">Get started</p><ul>
+<li><a href="index.html">Overview</a>
+</li>
+<li><a href="authentication.html" class="active" aria-current="page">Authentication</a>
+</li>
+<li><a href="index.html#environments">Environments</a>
+</li>
+<li><a href="index.html#pagination">Pagination</a>
+</li>
+<li><a href="index.html#errors">Errors</a>
+</li>
+<li><a href="index.html#idempotency">Idempotency</a>
+</li>
+<li><a href="index.html#rate-limits">Rate limits</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Shipping</p><ul>
+<li><a href="shipments.html">Shipments</a>
+</li>
+<li><a href="rates.html">Rates &amp; carriers</a>
+</li>
+<li><a href="labels.html">Labels</a>
+</li>
+<li><a href="tracking.html">Tracking</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Addresses & packages</p><ul>
+<li><a href="addresses.html">Addresses</a>
+</li>
+<li><a href="parcels.html">Parcel templates</a>
+</li>
+<li><a href="customs.html">Customs declarations</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Operations</p><ul>
+<li><a href="pickups.html">Pickups</a>
+</li>
+<li><a href="returns.html">Returns</a>
+</li>
+<li><a href="manifests.html">Manifests</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Notifications</p><ul>
+<li><a href="webhooks.html">Webhooks</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Resources</p><ul>
+<li><a href="changelog.html">API changelog</a>
+</li>
+</ul></div>
+</nav>
+<main class="content">
+<div class="content-inner">
+<div class="breadcrumbs"><a href="index.html">API reference</a><span>/</span>Get started</div>
+<h1>Authentication</h1>
+<p class="lede">Every request to the Rutalab Shipping API is authenticated with an API key.</p>
+
+
+<div class="prose">
+<h2 id="api-keys">API keys</h2>
+<p>Send your API key in the <code>X-Api-Key</code> header. Keys are created in the Rutalab console. Requests without a valid key return <code>401 Unauthorized</code>.</p>
+<div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/shipments <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span></code></pre></div>
+<h2 id="key-types">Test and live keys</h2>
+<p>The key prefix decides the <a href="index.html#environments">environment</a> of every request. Objects created with a test key are invisible to live keys and vice versa.</p>
+<div class="table-wrap"><table><thead><tr><th>Prefix</th><th>Environment</th><th>Use</th></tr></thead><tbody><tr><td><code>rl_test_</code></td><td>Sandbox</td><td>Development and CI. Carriers are simulated and labels are not valid for shipping.</td></tr><tr><td><code>rl_live_</code></td><td>Live</td><td>Real labels. Purchases are charged to your account.</td></tr></tbody></table></div>
+<h2 id="restricted-keys">Restricted keys</h2>
+<p>In the console you can create keys limited to specific resources, for example a key for warehouse printers that can only read labels.
+A restricted key calling an endpoint outside its scope gets <code>403 Forbidden</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Scope</th><th>Allows</th></tr></thead><tbody><tr><td><code>shipments:read</code></td><td><code>GET</code> on shipments, labels and tracking.</td></tr><tr><td><code>shipments:write</code></td><td>Create, buy and cancel shipments; void labels.</td></tr><tr><td><code>operations:write</code></td><td>Pickups, returns and manifests.</td></tr><tr><td><code>webhooks:manage</code></td><td>Create, update and delete webhooks.</td></tr></tbody></table></div>
+<h2 id="keeping-keys-safe">Keeping keys safe</h2>
+<ul>
+<li>Never embed live keys in mobile apps, browser code or public repositories.</li>
+<li>Rotate a key from the console; the old key keeps working for up to 24 hours so you can deploy the new one.</li>
+<li>All requests must use HTTPS. Plain HTTP requests are rejected.</li>
+</ul>
+<h2 id="auth-errors">Authentication errors</h2>
+<div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing, malformed or the key was revoked.</td></tr><tr><td><span class="status s4">403</span></td><td><code>insufficient_scope</code></td><td>The key is valid but its scope does not allow this endpoint.</td></tr></tbody></table></div>
+</div>
+</div>
+<nav class="pager" aria-label="Pagination"><a class="prev" href="index.html"><span class="dir">← Previous</span><span class="title">Overview</span></a><a class="next" href="shipments.html"><span class="dir">Next →</span><span class="title">Shipments</span></a></nav>
+<footer class="site-footer">
+  <div>Documentación ficticia creada para pruebas de QA de IonMind Sentinel. No corresponde a ningún servicio real.</div>
+  <div class="foot-row"><span>Rutalab Shipping API · v2 · Base URL <code>https://api.rutalab.example/v2</code></span><span>Los nombres de carriers y empresas de esta documentación son inventados.</span></div>
+</footer>
+</main>
+</div>
+</body>
+</html>

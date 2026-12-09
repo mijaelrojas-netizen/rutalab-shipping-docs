@@ -1,6 +1,298 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>Webhooks - Rutalab Shipping API</title><style>body{font-family:system-ui,sans-serif;max-width:900px;margin:0 auto;padding:24px;line-height:1.55;color:#1f2328}nav{padding:10px 0;border-bottom:1px solid #ddd;margin-bottom:18px}nav a{margin-right:14px}code{background:#f3f3f3;padding:1px 5px;border-radius:4px}pre{background:#f6f8fa;padding:12px;overflow:auto}table{border-collapse:collapse}td,th{border:1px solid #ddd;padding:6px 10px;text-align:left}footer{margin-top:40px;font-size:12px;color:#777;border-top:1px solid #ddd;padding-top:10px}</style></head><body>
-<nav><a href="index.html">Overview</a><a href="authentication.html">Authentication</a><a href="shipments.html">Shipments</a><a href="rates.html">Rates</a><a href="webhooks.html">Webhooks</a><a href="changelog.html">Changelog</a></nav>
-<h1>Webhooks</h1><h2>Register a webhook</h2><p><code>POST /v2/webhooks</code> — Body: <code>url</code> (https, required), <code>events</code> (array: shipment.created, shipment.delivered, shipment.exception).</p><h2>List webhooks</h2><p><code>GET /v2/webhooks</code></p><h2>Delete a webhook</h2><p><code>DELETE /v2/webhooks/{webhook_id}</code></p>
-<footer>Documentación ficticia creada para pruebas de QA de IonMind Sentinel. No corresponde a ningún servicio real.</footer>
-</body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webhooks - Rutalab Shipping API</title>
+<meta name="description" content="Get notified in real time when shipments change, instead of polling the API.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true">
+<header class="site-header">
+  <label for="nav-toggle" class="menu-btn" aria-label="Toggle navigation"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></label>
+  <a class="brand" href="index.html"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+<defs><linearGradient id="rlg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6d55f0"/><stop offset="1" stop-color="#3b2aa3"/></linearGradient></defs>
+<rect width="32" height="32" rx="8" fill="url(#rlg)"/>
+<path d="M8 23 L8 11 Q8 8 11 8 L17 8 Q21 8 21 12 Q21 16 17 16 L12 16 L22 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="8" cy="23.5" r="2.4" fill="#f0743a"/><circle cx="23" cy="24.2" r="2.4" fill="#fff"/>
+</svg><span>Rutalab</span><span class="divider"></span><span class="product">Shipping API</span></a>
+  <span class="pill">v2</span>
+  <div class="header-links">
+    <a href="index.html">Guides</a>
+    <a href="shipments.html">API reference</a>
+    <a href="changelog.html">Changelog</a>
+    <a class="btn" href="authentication.html">Get API keys</a>
+  </div>
+</header>
+<div class="layout">
+<nav class="sidebar" aria-label="Documentation">
+<div class="group"><p class="group-title">Get started</p><ul>
+<li><a href="index.html">Overview</a>
+</li>
+<li><a href="authentication.html">Authentication</a>
+</li>
+<li><a href="index.html#environments">Environments</a>
+</li>
+<li><a href="index.html#pagination">Pagination</a>
+</li>
+<li><a href="index.html#errors">Errors</a>
+</li>
+<li><a href="index.html#idempotency">Idempotency</a>
+</li>
+<li><a href="index.html#rate-limits">Rate limits</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Shipping</p><ul>
+<li><a href="shipments.html">Shipments</a>
+</li>
+<li><a href="rates.html">Rates &amp; carriers</a>
+</li>
+<li><a href="labels.html">Labels</a>
+</li>
+<li><a href="tracking.html">Tracking</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Addresses & packages</p><ul>
+<li><a href="addresses.html">Addresses</a>
+</li>
+<li><a href="parcels.html">Parcel templates</a>
+</li>
+<li><a href="customs.html">Customs declarations</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Operations</p><ul>
+<li><a href="pickups.html">Pickups</a>
+</li>
+<li><a href="returns.html">Returns</a>
+</li>
+<li><a href="manifests.html">Manifests</a>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Notifications</p><ul>
+<li><a href="webhooks.html" class="active" aria-current="page">Webhooks</a>
+<ul class="sub">
+<li><a href="#create-webhook"><span class="method post">POST</span>Register a webhook</a></li>
+<li><a href="#list-webhooks"><span class="method get">GET</span>List webhooks</a></li>
+<li><a href="#retrieve-webhook"><span class="method get">GET</span>Retrieve a webhook</a></li>
+<li><a href="#update-webhook"><span class="method patch">PATCH</span>Update a webhook</a></li>
+<li><a href="#delete-webhook"><span class="method delete">DELETE</span>Delete a webhook</a></li>
+<li><a href="#list-event-types"><span class="method get">GET</span>List event types</a></li>
+</ul>
+</li>
+</ul></div>
+<div class="group"><p class="group-title">Resources</p><ul>
+<li><a href="changelog.html">API changelog</a>
+</li>
+</ul></div>
+</nav>
+<main class="content">
+<div class="content-inner">
+<div class="breadcrumbs"><a href="index.html">API reference</a><span>/</span>Notifications</div>
+<h1>Webhooks</h1>
+<p class="lede">Get notified in real time when shipments change, instead of polling the API.</p>
+<div class="base-url"><span class="label">Endpoints</span><a href="#create-webhook"><span class="method post">POST</span></a> <a href="#list-webhooks"><span class="method get">GET</span></a> <a href="#retrieve-webhook"><span class="method get">GET</span></a> <a href="#update-webhook"><span class="method patch">PATCH</span></a> <a href="#delete-webhook"><span class="method delete">DELETE</span></a> <a href="#list-event-types"><span class="method get">GET</span></a><span class="pill">6 endpoints</span></div>
+
+<h3>How deliveries work</h3>
+<p>Rutalab sends a <code>POST</code> with a JSON body to your URL. Reply with any <code>2xx</code> within 10 seconds.
+Failed deliveries are retried with exponential backoff for up to 3 days.</p>
+<div class="endpoint-grid">
+<div>
+<h4>Verifying signatures</h4>
+<p>Every request carries a <code>Rutalab-Signature</code> header: <code>t=&lt;timestamp&gt;,v1=&lt;hex&gt;</code>.
+Compute an HMAC-SHA256 of <code>&lt;timestamp&gt;.&lt;raw body&gt;</code> with your <code>secret</code> and compare it with <code>v1</code>.
+Reject requests older than 5 minutes.</p>
+</div>
+<div><div class="code"><div class="code-head"><span>Example event</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"id"</span>: <span class="tk-str">"evt_Zt8m1Qa4"</span>,
+  <span class="tk-key">"type"</span>: <span class="tk-str">"shipment.exception"</span>,
+  <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-12-02T09:14:00Z"</span>,
+  <span class="tk-key">"mode"</span>: <span class="tk-str">"live"</span>,
+  <span class="tk-key">"data"</span>: {
+    <span class="tk-key">"shipment_id"</span>: <span class="tk-str">"shp_7Hc2kQ9vX1"</span>,
+    <span class="tk-key">"tracking_number"</span>: <span class="tk-str">"AX4410002233"</span>,
+    <span class="tk-key">"status"</span>: <span class="tk-str">"exception"</span>,
+    <span class="tk-key">"reason"</span>: <span class="tk-str">"address_not_found"</span>,
+    <span class="tk-key">"description"</span>: <span class="tk-str">"Recipient address not found"</span>
+  }
+}</code></pre></div></div>
+</div>
+<h3 id="event-catalog">Event catalog</h3>
+<div class="table-wrap"><table><thead><tr><th>Event</th><th>Sent when</th></tr></thead><tbody><tr><td><code>shipment.created</code></td><td>A shipment was created.</td></tr><tr><td><code>shipment.label_purchased</code> <span class="badge-new">New</span></td><td>A rate was bought and the label is ready.</td></tr><tr><td><code>shipment.in_transit</code> <span class="badge-new">New</span></td><td>The carrier reported the first in-transit scan.</td></tr><tr><td><code>shipment.delivered</code></td><td>The parcel was delivered.</td></tr><tr><td><code>shipment.exception</code></td><td>The carrier reported a delivery problem.</td></tr><tr><td><code>shipment.returned</code> <span class="badge-new">New</span></td><td>The parcel is going back to the origin.</td></tr><tr><td><code>label.voided</code> <span class="badge-new">New</span></td><td>The carrier confirmed a voided label and refund.</td></tr><tr><td><code>pickup.scheduled</code> <span class="badge-new">New</span></td><td>The carrier confirmed a pickup.</td></tr><tr><td><code>return.created</code> <span class="badge-new">New</span></td><td>A return label was created.</td></tr></tbody></table></div>
+
+
+<section class="endpoint" id="create-webhook">
+  <h2>Register a webhook<a class="anchor" href="#create-webhook" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method post">POST</span> <code>/v2/webhooks</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Registers an HTTPS endpoint to receive events. The response includes a signing <code>secret</code>; it is shown only once, so store it safely.</p><h4>Body parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>url</code></td><td class="type">string</td><td><span class="req">required</span></td><td>HTTPS URL that will receive <code>POST</code> requests.</td></tr><tr><td class="name"><code>events</code></td><td class="type">array</td><td><span class="req">required</span></td><td>Event types to subscribe to, e.g. <code>shipment.created</code>, <code>shipment.delivered</code>, <code>shipment.exception</code>. See the <a href="#event-catalog">event catalog</a>.</td></tr><tr><td class="name"><code>description</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>A label for your own reference.</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">422</span></td><td><code>validation_error</code></td><td>The URL is not HTTPS or an event type is unknown.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/webhooks \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span> \
+  <span class="tk-flag">-H</span> <span class="tk-str">"Content-Type: application/json"</span> \
+  <span class="tk-flag">-d</span> <span class="tk-str">'{
+  "url": "https://hooks.tienda-lumen.example/rutalab",
+  "events": [
+    "shipment.created",
+    "shipment.delivered",
+    "shipment.exception"
+  ]
+}'</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 201 Created</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"id"</span>: <span class="tk-str">"wh_Fq2c8Mz1"</span>,
+  <span class="tk-key">"object"</span>: <span class="tk-str">"webhook"</span>,
+  <span class="tk-key">"url"</span>: <span class="tk-str">"https://hooks.tienda-lumen.example/rutalab"</span>,
+  <span class="tk-key">"events"</span>: [
+    <span class="tk-str">"shipment.created"</span>,
+    <span class="tk-str">"shipment.delivered"</span>,
+    <span class="tk-str">"shipment.exception"</span>
+  ],
+  <span class="tk-key">"active"</span>: <span class="tk-lit">true</span>,
+  <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-11-28T09:00:00Z"</span>,
+  <span class="tk-key">"secret"</span>: <span class="tk-str">"whsec_9f8e7d6c5b4a"</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+<section class="endpoint" id="list-webhooks">
+  <h2>List webhooks<a class="anchor" href="#list-webhooks" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method get">GET</span> <code>/v2/webhooks</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Returns the webhook endpoints registered in the current mode.</p><h4>Query parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>page</code></td><td class="type">integer</td><td><span class="opt">optional</span></td><td>Page number, starting at <code>1</code>.</td></tr><tr><td class="name"><code>per_page</code></td><td class="type">integer</td><td><span class="opt">optional</span></td><td>Items per page. Default <code>20</code>, max <code>100</code>.</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/webhooks \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 200 OK</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"object"</span>: <span class="tk-str">"list"</span>,
+  <span class="tk-key">"data"</span>: [
+    {
+      <span class="tk-key">"id"</span>: <span class="tk-str">"wh_Fq2c8Mz1"</span>,
+      <span class="tk-key">"object"</span>: <span class="tk-str">"webhook"</span>,
+      <span class="tk-key">"url"</span>: <span class="tk-str">"https://hooks.tienda-lumen.example/rutalab"</span>,
+      <span class="tk-key">"events"</span>: [
+        <span class="tk-str">"shipment.created"</span>,
+        <span class="tk-str">"shipment.delivered"</span>,
+        <span class="tk-str">"shipment.exception"</span>
+      ],
+      <span class="tk-key">"active"</span>: <span class="tk-lit">true</span>,
+      <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-11-28T09:00:00Z"</span>
+    }
+  ],
+  <span class="tk-key">"page"</span>: <span class="tk-num">1</span>,
+  <span class="tk-key">"per_page"</span>: <span class="tk-num">20</span>,
+  <span class="tk-key">"total"</span>: <span class="tk-num">1</span>,
+  <span class="tk-key">"has_more"</span>: <span class="tk-lit">false</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+<section class="endpoint" id="retrieve-webhook">
+  <h2>Retrieve a webhook<span class="badge-new">New</span><a class="anchor" href="#retrieve-webhook" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method get">GET</span> <code>/v2/webhooks/{webhook_id}</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Retrieves a webhook endpoint and its delivery health.</p><h4>Path parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>webhook_id</code></td><td class="type">string</td><td><span class="req">required</span></td><td>The webhook ID (<code>wh_…</code>).</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">404</span></td><td><code>resource_not_found</code></td><td>No webhook exists with that ID in this mode.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/webhooks/wh_Fq2c8Mz1 \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 200 OK</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"id"</span>: <span class="tk-str">"wh_Fq2c8Mz1"</span>,
+  <span class="tk-key">"object"</span>: <span class="tk-str">"webhook"</span>,
+  <span class="tk-key">"url"</span>: <span class="tk-str">"https://hooks.tienda-lumen.example/rutalab"</span>,
+  <span class="tk-key">"events"</span>: [
+    <span class="tk-str">"shipment.created"</span>,
+    <span class="tk-str">"shipment.delivered"</span>,
+    <span class="tk-str">"shipment.exception"</span>
+  ],
+  <span class="tk-key">"active"</span>: <span class="tk-lit">true</span>,
+  <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-11-28T09:00:00Z"</span>,
+  <span class="tk-key">"last_delivery"</span>: {
+    <span class="tk-key">"event"</span>: <span class="tk-str">"shipment.delivered"</span>,
+    <span class="tk-key">"status_code"</span>: <span class="tk-num">200</span>,
+    <span class="tk-key">"at"</span>: <span class="tk-str">"2026-12-02T16:48:05Z"</span>
+  },
+  <span class="tk-key">"failed_deliveries_24h"</span>: <span class="tk-num">0</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+<section class="endpoint" id="update-webhook">
+  <h2>Update a webhook<span class="badge-new">New</span><a class="anchor" href="#update-webhook" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method patch">PATCH</span> <code>/v2/webhooks/{webhook_id}</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Changes the URL, the subscribed events or pauses deliveries. Omitted fields keep their value.</p><h4>Path parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>webhook_id</code></td><td class="type">string</td><td><span class="req">required</span></td><td>The webhook ID.</td></tr></tbody></table></div><h4>Body parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>url</code></td><td class="type">string</td><td><span class="opt">optional</span></td><td>New HTTPS URL.</td></tr><tr><td class="name"><code>events</code></td><td class="type">array</td><td><span class="opt">optional</span></td><td>Replaces the full list of subscribed events.</td></tr><tr><td class="name"><code>active</code></td><td class="type">boolean</td><td><span class="opt">optional</span></td><td><code>false</code> pauses deliveries.</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">404</span></td><td><code>resource_not_found</code></td><td>No webhook exists with that ID in this mode.</td></tr><tr><td><span class="status s4">422</span></td><td><code>validation_error</code></td><td>The URL is not HTTPS or an event type is unknown.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> <span class="tk-flag">-X</span> PATCH https://api.rutalab.example/v2/webhooks/wh_Fq2c8Mz1 \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span> \
+  <span class="tk-flag">-H</span> <span class="tk-str">"Content-Type: application/json"</span> \
+  <span class="tk-flag">-d</span> <span class="tk-str">'{
+  "events": [
+    "shipment.delivered",
+    "shipment.exception",
+    "label.voided"
+  ]
+}'</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 200 OK</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"id"</span>: <span class="tk-str">"wh_Fq2c8Mz1"</span>,
+  <span class="tk-key">"object"</span>: <span class="tk-str">"webhook"</span>,
+  <span class="tk-key">"url"</span>: <span class="tk-str">"https://hooks.tienda-lumen.example/rutalab"</span>,
+  <span class="tk-key">"events"</span>: [
+    <span class="tk-str">"shipment.delivered"</span>,
+    <span class="tk-str">"shipment.exception"</span>,
+    <span class="tk-str">"label.voided"</span>
+  ],
+  <span class="tk-key">"active"</span>: <span class="tk-lit">true</span>,
+  <span class="tk-key">"created_at"</span>: <span class="tk-str">"2026-11-28T09:00:00Z"</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+<section class="endpoint" id="delete-webhook">
+  <h2>Delete a webhook<a class="anchor" href="#delete-webhook" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method delete">DELETE</span> <code>/v2/webhooks/{webhook_id}</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Deletes a webhook endpoint. Pending retries are discarded.</p><h4>Path parameters</h4><div class="table-wrap"><table><thead><tr><th>Name</th><th>Type</th><th>Required</th><th>Description</th></tr></thead><tbody><tr><td class="name"><code>webhook_id</code></td><td class="type">string</td><td><span class="req">required</span></td><td>The webhook ID.</td></tr></tbody></table></div><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr><tr><td><span class="status s4">404</span></td><td><code>resource_not_found</code></td><td>No webhook exists with that ID in this mode.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> <span class="tk-flag">-X</span> DELETE https://api.rutalab.example/v2/webhooks/wh_Fq2c8Mz1 \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 200 OK</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"id"</span>: <span class="tk-str">"wh_Fq2c8Mz1"</span>,
+  <span class="tk-key">"object"</span>: <span class="tk-str">"webhook"</span>,
+  <span class="tk-key">"deleted"</span>: <span class="tk-lit">true</span>
+}</code></pre></div></div>
+  </div>
+</section>
+
+<section class="endpoint" id="list-event-types">
+  <h2>List event types<span class="badge-new">New</span><a class="anchor" href="#list-event-types" aria-label="Link to this endpoint">#</a></h2>
+  <p class="route"><span class="method get">GET</span> <code>/v2/webhook-events</code></p>
+  <div class="endpoint-grid">
+    <div class="details"><p>Returns the catalog of event types you can subscribe to, so you can build subscription UIs without hard-coding names.</p><h4>Errors</h4><div class="table-wrap"><table><thead><tr><th>Status</th><th>Error code</th><th>When it happens</th></tr></thead><tbody><tr><td><span class="status s4">401</span></td><td><code>unauthorized</code></td><td>The <code>X-Api-Key</code> header is missing or invalid.</td></tr></tbody></table></div></div>
+    <div class="examples"><div class="code"><div class="code-head"><span>Request</span><span class="lang">shell</span></div><pre><code><span class="tk-cmd">curl</span> https://api.rutalab.example/v2/webhook-events \
+  <span class="tk-flag">-H</span> <span class="tk-str">"X-Api-Key: rl_test_123"</span></code></pre></div><div class="code"><div class="code-head"><span>Response · 200 OK</span><span class="lang">json</span></div><pre><code>{
+  <span class="tk-key">"object"</span>: <span class="tk-str">"list"</span>,
+  <span class="tk-key">"data"</span>: [
+    {
+      <span class="tk-key">"type"</span>: <span class="tk-str">"shipment.created"</span>,
+      <span class="tk-key">"description"</span>: <span class="tk-str">"A shipment was created."</span>
+    },
+    {
+      <span class="tk-key">"type"</span>: <span class="tk-str">"shipment.label_purchased"</span>,
+      <span class="tk-key">"description"</span>: <span class="tk-str">"A rate was bought and the label is ready."</span>
+    },
+    {
+      <span class="tk-key">"type"</span>: <span class="tk-str">"shipment.in_transit"</span>,
+      <span class="tk-key">"description"</span>: <span class="tk-str">"The carrier reported the first in-transit scan."</span>
+    },
+    {
+      <span class="tk-key">"type"</span>: <span class="tk-str">"shipment.delivered"</span>,
+      <span class="tk-key">"description"</span>: <span class="tk-str">"The parcel was delivered."</span>
+    },
+    {
+      <span class="tk-key">"type"</span>: <span class="tk-str">"…"</span>,
+      <span class="tk-key">"description"</span>: <span class="tk-str">"…"</span>
+    }
+  ]
+}</code></pre></div></div>
+  </div>
+</section>
+
+</div>
+<nav class="pager" aria-label="Pagination"><a class="prev" href="manifests.html"><span class="dir">← Previous</span><span class="title">Manifests</span></a><a class="next" href="changelog.html"><span class="dir">Next →</span><span class="title">API changelog</span></a></nav>
+<footer class="site-footer">
+  <div>Documentación ficticia creada para pruebas de QA de IonMind Sentinel. No corresponde a ningún servicio real.</div>
+  <div class="foot-row"><span>Rutalab Shipping API · v2 · Base URL <code>https://api.rutalab.example/v2</code></span><span>Los nombres de carriers y empresas de esta documentación son inventados.</span></div>
+</footer>
+</main>
+</div>
+</body>
+</html>
